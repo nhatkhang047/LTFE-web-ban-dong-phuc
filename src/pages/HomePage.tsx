@@ -18,6 +18,7 @@ export default function HomePage() {
   const [activeCategory, setActiveCategory] = useState(0);
 
   useEffect(function () {
+    document.title = 'Trang chủ | VERDE - Đồng phục';
     getHomePageData().then(function (data) {
       setCollectionList(data.collections);
       setNewArrivalsList(data.newArrivals);
@@ -141,16 +142,17 @@ export default function HomePage() {
               <h2 className="section-title">SẢN PHẨM MỚI</h2>
               <p className="section-subtitle">Bộ sưu tập Xuân / Hè 2025</p>
             </div>
-            <a href="#" className="section-link">
+            <a href="/san-pham" className="section-link">
               XEM TẤT CẢ
             </a>
           </div>
 
           <div className="products-grid-4">
-            {newArrivalsList.map(function (product, index) {
+            {newArrivalsList.map(function (product) {
               return (
                 <ProductCard
-                  key={index}
+                  key={product.id}
+                  id={product.id}
                   image={product.image}
                   name={product.name}
                   price={product.price}
@@ -174,7 +176,7 @@ export default function HomePage() {
               <p className="promo-description">
                 Nâng tầm phong cách với những lựa chọn được chúng tôi tuyển chọn.
               </p>
-              <a href="#" className="promo-link">
+              <a href="/san-pham" className="promo-link">
                 MUA PHỤ KIỆN →
               </a>
             </div>
@@ -196,7 +198,7 @@ export default function HomePage() {
               <p className="promo-description">
                 Lấy cảm hứng, xu hướng và lời khuyên phong cách vượt thời gian.
               </p>
-              <a href="#" className="promo-link">
+              <a href="/san-pham" className="promo-link">
                 ĐỌC TẠP CHÍ →
               </a>
             </div>
@@ -217,7 +219,7 @@ export default function HomePage() {
               <p className="promo-description">
                 Tận hưởng giảm giá lên đến 30% cho một số phong cách được chọn.
               </p>
-              <a href="#" className="promo-link">
+              <a href="/san-pham" className="promo-link">
                 MUA SẮM →
               </a>
             </div>
@@ -237,16 +239,17 @@ export default function HomePage() {
               <h2 className="section-title">ĐANG XU HƯỚNG</h2>
               <p className="section-subtitle">Được cộng đồng yêu thích nhất</p>
             </div>
-            <a href="#" className="section-link">
+            <a href="/san-pham" className="section-link">
               XEM TẤT CẢ →
             </a>
           </div>
 
           <div className="products-grid-6">
-            {trendingList.map(function (product, index) {
+            {trendingList.map(function (product) {
               return (
                 <ProductCard
-                  key={index}
+                  key={product.id}
+                  id={product.id}
                   image={product.image}
                   name={product.name}
                   price={product.price}
