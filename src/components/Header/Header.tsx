@@ -24,7 +24,7 @@ export default function Header() {
         <a href="#">Bộ sưu tập</a>
         <Link to="/san-pham" className="header-nav__link--active">Sản phẩm</Link>
         <a href="#">Phụ kiện</a>
-        <a href="#">Nhật ký</a>
+        <Link to="/huong-dan-size">Bảng size & Vải</Link>
         <a href="#">Ưu đãi</a>
       </nav>
 

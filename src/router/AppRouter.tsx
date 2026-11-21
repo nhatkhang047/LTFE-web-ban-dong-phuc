@@ -6,6 +6,7 @@ import ProductDetailPage from '@/pages/ProductDetailPage/ProductDetailPage';
 import FavoritesPage from '@/pages/FavoritesPage';
 import CartPage from '@/pages/CartPage';
 import PaymentPage from '@/pages/PaymentPage';
+import SizeGuidePage from '@/pages/SizeGuidePage';
 import AuthLayout from '@/layouts/AuthLayout';
 import LoginPage from '@/pages/LoginPage';
 import RegisterPage from '@/pages/RegisterPage';
@@ -20,6 +21,7 @@ export default function AppRouter() {
       <Route path={PATHS.FAVORITES} element={<FavoritesPage />} />
       <Route path={PATHS.CART} element={<CartPage />} />
       <Route path={PATHS.PAYMENT} element={<PaymentPage />} />
+      <Route path={PATHS.SIZE_GUIDE} element={<SizeGuidePage />} />
 
       <Route element={<AuthLayout />}>
         <Route path={PATHS.LOGIN} element={<LoginPage />} />

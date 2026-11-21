@@ -8,4 +8,5 @@ export const PATHS = {
   REGISTER: '/dang-ky',
   FORGOT_PASSWORD: '/quen-mat-khau',
   PAYMENT: '/thanh-toan',
+  SIZE_GUIDE: '/huong-dan-size',
 };

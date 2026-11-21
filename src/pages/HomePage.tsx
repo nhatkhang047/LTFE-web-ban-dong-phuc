@@ -18,7 +18,7 @@ export default function HomePage() {
   const [activeCategory, setActiveCategory] = useState(0);
 
   useEffect(function () {
-    document.title = 'Trang chủ | VERDE - Đồng phục';
+    document.title = 'Trang chủ';
     getHomePageData().then(function (data) {
       setCollectionList(data.collections);
       setNewArrivalsList(data.newArrivals);
