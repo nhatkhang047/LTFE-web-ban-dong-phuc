@@ -1,21 +1,23 @@
 .header {
   width: 100%;
-  min-width: 1120px;
+  box-sizing: border-box;
   height: 96px;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 24px;
-  padding: 0 40px;
+  gap: 20px;
+  padding: 0 clamp(20px, 2.8vw, 40px);
   border-bottom: 1px solid #eae8e2;
   background: #faf9f6;
   color: #63635c;
+  position: relative;
+  z-index: 20;
 }
 
 .header-logo {
   color: #2f382e;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(28px, 2.35vw, 36px);
+  font-size: clamp(24px, 2.35vw, 36px);
   font-weight: 600;
   line-height: 1;
   letter-spacing: 5px;
@@ -31,7 +33,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(18px, 2vw, 34px);
+  gap: clamp(12px, 1.5vw, 28px);
 }
 
 .header-nav a {
@@ -61,10 +63,11 @@
 .header-utilities {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .header-search {
+  position: relative;
   width: clamp(150px, 15vw, 230px);
   height: 36px;
   display: flex;
@@ -73,6 +76,7 @@
   border: 1px solid #e6e3dc;
   border-radius: 20px;
   background: #f6f5f2;
+  box-sizing: border-box;
 }
 
 .header-search:focus-within {
@@ -92,13 +96,9 @@
   cursor: pointer;
 }
 
-.header-search svg {
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
+.header-search > button i {
+  font-size: 13px;
+  line-height: 1;
 }
 
 .header-search input {
@@ -118,7 +118,7 @@
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
 }
 
 .header-icon {
@@ -131,15 +131,10 @@
   color: #6a6a60;
 }
 
-.header-icon svg,
-.header-cart svg {
-  width: 21px;
-  height: 21px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.header-icon i,
+.header-cart i {
+  font-size: 18px;
+  line-height: 1;
 }
 
 .header-favorites__count {
@@ -165,10 +160,6 @@
   position: relative;
   display: flex;
   align-items: center;
-}
-
-.header-cart__bag-body {
-  fill: currentColor;
 }
 
 .header-cart__count {
@@ -202,8 +193,6 @@
   outline: 2px solid #718567;
   outline-offset: 4px;
 }
-
-/* Login and Register buttons */
 
 .header-auth {
   display: flex;
@@ -267,15 +256,24 @@
   color: #fff;
 }
 
-/* Search suggestions */
-
-.header {
-  position: relative;
-  z-index: 20;
+.header-menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #e6e3dc;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #30372d;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-.header-search {
-  position: relative;
+.header-menu-button i {
+  font-size: 17px;
+  line-height: 1;
 }
 
 .header-search__suggestions {
@@ -370,4 +368,114 @@
   color: #88867d;
   font-size: 12px;
   text-align: center;
+}
+
+@media (max-width: 1180px) {
+  .header {
+    height: auto;
+    min-height: 74px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    gap: 12px 16px;
+  }
+
+  .header-logo {
+    order: 1;
+    margin-right: auto;
+  }
+
+  .header-utilities {
+    order: 2;
+  }
+
+  .header-menu-button {
+    order: 3;
+    display: inline-flex;
+  }
+
+  .header-nav {
+    order: 4;
+    display: none;
+    flex-basis: 100%;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding-top: 12px;
+    border-top: 1px solid #eae8e2;
+  }
+
+  .header-nav.header-nav--open {
+    display: flex;
+  }
+
+  .header-nav a {
+    width: 100%;
+    padding: 10px 4px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-utilities {
+    display: contents;
+  }
+
+  .header-actions {
+    order: 2;
+    gap: 12px;
+  }
+
+  .header-menu-button {
+    order: 3;
+  }
+
+  .header-search {
+    order: 4;
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .header-search__suggestions {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .header-nav {
+    order: 5;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .header-logo {
+    font-size: 22px;
+    letter-spacing: 3px;
+  }
+
+  .header-cart__total {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 10px;
+  }
+
+  .header-auth {
+    gap: 6px;
+  }
+
+  .header-auth a,
+  .header-logout {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
 }
