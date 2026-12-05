@@ -1,45 +1,59 @@
-import { useState } from 'react';
+import { useState, type ChangeEvent } from 'react';
 
-type PasswordInputProps = {
+interface PasswordInputProps {
   id: string;
   name: string;
   label: string;
   placeholder: string;
   autoComplete: 'current-password' | 'new-password';
-};
+  value?: string;
+  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+}
 
-export default function PasswordInput({ id, name, label, placeholder, autoComplete }: PasswordInputProps) {
+export default function PasswordInput(props: PasswordInputProps) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
   function togglePasswordVisibility() {
-    setIsPasswordVisible((previousVisibility) => !previousVisibility);
+    if (isPasswordVisible) {
+      setIsPasswordVisible(false);
+    } else {
+      setIsPasswordVisible(true);
+    }
+  }
+
+  let inputType = 'password';
+  let eyeIconClass = 'fa-regular fa-eye';
+  let toggleLabel = 'Hiện ' + props.label.toLowerCase();
+
+  if (isPasswordVisible) {
+    inputType = 'text';
+    eyeIconClass = 'fa-regular fa-eye-slash';
+    toggleLabel = 'Ẩn ' + props.label.toLowerCase();
   }
 
   return (
     <div className="auth-form__field">
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={props.id}>{props.label}</label>
       <div className="auth-form__password">
         <input
-          id={id}
-          name={name}
-          type={isPasswordVisible ? 'text' : 'password'}
-          autoComplete={autoComplete}
-          placeholder={placeholder}
+          id={props.id}
+          name={props.name}
+          type={inputType}
+          autoComplete={props.autoComplete}
+          placeholder={props.placeholder}
+          value={props.value}
+          onChange={props.onChange}
           required
         />
         <button
           className="auth-form__password-toggle"
           type="button"
           onClick={togglePasswordVisibility}
-          aria-label={`${isPasswordVisible ? 'Ẩn' : 'Hiện'} ${label.toLowerCase()}`}
+          aria-label={toggleLabel}
           aria-pressed={isPasswordVisible}
-          aria-controls={id}
+          aria-controls={props.id}
         >
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-            <circle cx="12" cy="12" r="3" />
-            {isPasswordVisible && <path d="m3 3 18 18" />}
-          </svg>
+          <i className={eyeIconClass}></i>
         </button>
       </div>
     </div>

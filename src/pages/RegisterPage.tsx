@@ -1,14 +1,54 @@
-import { useEffect, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import PasswordInput from '@/components/PasswordInput';
 
 export default function RegisterPage() {
-  useEffect(() => {
+  const navigate = useNavigate();
+
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
+
+  useEffect(function () {
     document.title = 'Đăng ký | Đồng phục';
   }, []);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (fullName.trim() === '') {
+      setErrorMessage('Vui lòng nhập họ và tên của bạn.');
+      setSuccessMessage('');
+      return;
+    }
+
+    if (email.trim() === '') {
+      setErrorMessage('Vui lòng nhập địa chỉ email.');
+      setSuccessMessage('');
+      return;
+    }
+
+    if (password.length < 6) {
+      setErrorMessage('Mật khẩu phải có ít nhất 6 ký tự.');
+      setSuccessMessage('');
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setErrorMessage('Mật khẩu xác nhận không khớp.');
+      setSuccessMessage('');
+      return;
+    }
+
+    setErrorMessage('');
+    setSuccessMessage('Đăng ký thành công! Đang chuyển sang trang đăng nhập...');
+
+    setTimeout(function () {
+      navigate('/dang-nhap');
+    }, 1500);
   }
 
   return (
@@ -19,6 +59,20 @@ export default function RegisterPage() {
         <p>Tạo tài khoản để mua sắm đồng phục cho tập thể bạn.</p>
       </div>
 
+      {errorMessage !== '' && (
+        <div className="auth-alert auth-alert--error" role="alert">
+          <i className="fa-solid fa-circle-exclamation"></i>
+          <span>{errorMessage}</span>
+        </div>
+      )}
+
+      {successMessage !== '' && (
+        <div className="auth-alert auth-alert--success" role="status">
+          <i className="fa-solid fa-circle-check"></i>
+          <span>{successMessage}</span>
+        </div>
+      )}
+
       <form className="auth-form" onSubmit={handleSubmit}>
         <div className="auth-form__field">
           <label htmlFor="register-full-name">Họ và tên</label>
@@ -28,6 +82,10 @@ export default function RegisterPage() {
             type="text"
             autoComplete="name"
             placeholder="Nhập họ và tên của bạn"
+            value={fullName}
+            onChange={function (event: ChangeEvent<HTMLInputElement>) {
+              setFullName(event.target.value);
+            }}
             required
           />
         </div>
@@ -40,6 +98,10 @@ export default function RegisterPage() {
             type="email"
             autoComplete="email"
             placeholder="Nhập địa chỉ email của bạn"
+            value={email}
+            onChange={function (event: ChangeEvent<HTMLInputElement>) {
+              setEmail(event.target.value);
+            }}
             required
           />
         </div>
@@ -50,6 +112,10 @@ export default function RegisterPage() {
           label="Mật khẩu"
           autoComplete="new-password"
           placeholder="Nhập mật khẩu của bạn"
+          value={password}
+          onChange={function (event: ChangeEvent<HTMLInputElement>) {
+            setPassword(event.target.value);
+          }}
         />
 
         <PasswordInput
@@ -58,10 +124,15 @@ export default function RegisterPage() {
           label="Xác nhận mật khẩu"
           autoComplete="new-password"
           placeholder="Nhập lại mật khẩu của bạn"
+          value={confirmPassword}
+          onChange={function (event: ChangeEvent<HTMLInputElement>) {
+            setConfirmPassword(event.target.value);
+          }}
         />
 
         <button className="auth-form__submit" type="submit">
-          Đăng ký<span aria-hidden="true">→</span>
+          <span>Đăng ký</span>
+          <i className="fa-solid fa-arrow-right"></i>
         </button>
       </form>
 
