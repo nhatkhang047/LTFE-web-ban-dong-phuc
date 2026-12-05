@@ -54,13 +54,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     } catch {
       return;
     }
-
-    window.addEventListener('verde:clear-user-data', handleClearUserData);
-
-    return () => {
-      window.removeEventListener('verde:clear-user-data', handleClearUserData);
-    };
-  }, []);
+  }, [items]);
 
   function commitItems(nextItems: CartItem[]) {
     itemsRef.current = nextItems;
