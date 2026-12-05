@@ -513,6 +513,16 @@
   background: #3d5038;
 }
 
+.address-checkout-return {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #52634b;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .address-list {
   display: flex;
   flex-direction: column;
@@ -692,6 +702,7 @@
   font-weight: 600;
 }
 .address-form-field input,
+.address-form-field select,
 .address-form-field textarea {
   width: 100%;
   padding: 11px 13px;
@@ -705,18 +716,73 @@
   transition: border-color 0.2s;
 }
 .address-form-field input:focus,
+.address-form-field select:focus,
 .address-form-field textarea:focus {
   border-color: #52634b;
 }
 .address-form-field input::placeholder,
+.address-form-field select::placeholder,
 .address-form-field textarea::placeholder {
   color: #a4afbd;
 }
 .address-form-field textarea {
   resize: vertical;
 }
+.address-form-field select {
+  min-height: 42px;
+  padding-right: 30px;
+  cursor: pointer;
+}
+.address-form-field select:disabled {
+  background: #f5f7fa;
+  color: #8290a5;
+  cursor: default;
+}
 .address-form-field--full {
   grid-column: 1/-1;
+}
+
+.address-form-notice,
+.address-form-preview {
+  padding: 13px 15px;
+  border: 1px solid #dce4d6;
+  border-radius: 8px;
+  background: #f4f7f0;
+  color: #52634b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.address-form-notice {
+  margin-bottom: 20px;
+}
+
+.address-form-preview strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.address-location-error,
+.address-form-error {
+  color: #a64035;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.address-location-error button {
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #52634b;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.address-form-error {
+  margin-top: 16px;
 }
 
 .address-default-checkbox {
@@ -752,6 +818,12 @@
 }
 .address-save-button:hover {
   background: #3d5038;
+}
+.address-save-button:disabled {
+  border-color: #dce4d6;
+  background: #dce4d6;
+  color: #72816c;
+  cursor: default;
 }
 
 .address-cancel-button {

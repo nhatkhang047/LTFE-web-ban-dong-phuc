@@ -1,4 +1,5 @@
 import "./Footer.css"
+import { Link } from 'react-router-dom';
 
 export default function Footer() {
     return (
@@ -78,11 +79,31 @@ export default function Footer() {
                     <div className="footer-column">
                         <h3>HỖ TRỢ KHÁCH HÀNG</h3>
                         <ul>
-                            <li><a href="#">Trung tâm trợ giúp</a></li>
-                            <li><a href="#">Vận chuyển & giao hàng</a></li>
-                            <li><a href="#">Đổi trả sản phẩm</a></li>
-                            <li><a href="#">Hướng dẫn chọn cỡ</a></li>
-                            <li><a href="#">Liên hệ</a></li>
+                            <li>
+                                <Link to="/chinh-sach-ho-tro">
+                                    Trung tâm trợ giúp
+                                </Link>
+                            </li>
+                            <li>
+                                <Link to="/chinh-sach-ho-tro#shipping">
+                                    Vận chuyển & giao hàng
+                                </Link>
+                            </li>
+                            <li>
+                                <Link to="/chinh-sach-ho-tro#returns">
+                                    Đổi trả sản phẩm
+                                </Link>
+                            </li>
+                            <li>
+                                <Link to="/huong-dan-size">
+                                    Hướng dẫn chọn cỡ
+                                </Link>
+                            </li>
+                            <li>
+                                <Link to="/lien-he">
+                                    Liên hệ
+                                </Link>
+                            </li>
                         </ul>
                     </div>
 
@@ -112,9 +133,17 @@ export default function Footer() {
                     </p>
 
                     <div className="footer-policies">
-                        <a href="#">Chính sách bảo mật</a>
-                        <a href="#">Điều khoản dịch vụ</a>
-                        <a href="#">Tùy chọn cookie</a>
+                        <Link to="/chinh-sach-ho-tro#privacy">
+                            Chính sách bảo mật
+                        </Link>
+
+                        <Link to="/chinh-sach-ho-tro#ordering">
+                            Điều khoản dịch vụ
+                        </Link>
+
+                        <Link to="/chinh-sach-ho-tro">
+                            Hỗ trợ khách hàng
+                        </Link>
                     </div>
                 </div>
             </div>

@@ -203,17 +203,18 @@
 }
 .order-card__actions {
   display: flex;
-  align-items: center;
-  gap: 24px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
 }
-.order-card__actions p {
+.order-card__actions > p {
   display: flex;
   align-items: center;
   gap: 14px;
   color: #818675;
   font-size: 0.875rem;
 }
-.order-card__actions strong {
+.order-card__actions > p > strong {
   color: #43563a;
   font-size: 1.25rem;
   font-weight: 600;
