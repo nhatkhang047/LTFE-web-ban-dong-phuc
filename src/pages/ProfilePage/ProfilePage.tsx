@@ -6,26 +6,56 @@ import Footer from '@/components/Footer/Footer';
 import { useFavorites } from '@/features/favorites/FavoritesContext';
 import { useAddressLocations } from '@/hooks/useAddressLocations';
 import type { ShippingAddress as Address } from '@/types/address';
+import type { UserProfile } from '@/types/userProfile';
 import { addressesStorageKey, formatShippingAddress, loadSavedAddresses } from '@/utils/addresses';
 import { parseCheckoutDraft } from '@/utils/checkout';
+import {
+    createEmptyUserProfile,
+    getUserInitials,
+    normalizeUserProfile,
+    parseStoredUserProfile,
+    userProfileStorageKey,
+} from '@/utils/userProfile';
 
 import './ProfilePage.scss';
 
-type ProfileData = {
-    name: string;
-    email: string;
-    phone: string;
-    birthday: string;
-    gender: string;
+type ProfileFeedback = {
+    type: 'success' | 'error';
+    message: string;
 };
 
-const initialProfile: ProfileData = {
-    name: 'name',
+const initialProfile: UserProfile = {
+    ...createEmptyUserProfile(),
+    fullName: 'name',
     email: 'example@gmail.com',
-    phone: '',
-    birthday: '',
-    gender: '',
 };
+
+const genderLabels: Record<UserProfile['gender'], string> = {
+    '': 'Chưa cập nhật',
+    male: 'Nam',
+    female: 'Nữ',
+    other: 'Khác',
+};
+
+function loadProfile(): UserProfile {
+    try {
+        const stored = window.localStorage.getItem(userProfileStorageKey);
+
+        if (stored === null) {
+            return { ...initialProfile };
+        }
+
+        const saved = parseStoredUserProfile(stored);
+
+        return {
+            ...saved,
+            fullName: saved.fullName || initialProfile.fullName,
+            email: saved.email || initialProfile.email,
+        };
+    } catch {
+        return { ...initialProfile };
+    }
+}
 
 type AddressForm = Omit<Address, 'id' | 'province' | 'district' | 'ward' | 'provinceCode' | 'wardCode'> & {
     provinceCode: string;
@@ -50,8 +80,11 @@ export default function ProfilePage() {
     const checkoutDraft = parseCheckoutDraft(location.state?.checkoutDraft);
     const [checkoutAddressId, setCheckoutAddressId] = useState(checkoutDraft.selectedAddressId);
     const avatarInputRef = useRef<HTMLInputElement>(null);
+    const fullNameInputRef = useRef<HTMLInputElement>(null);
 
-    const [profile, setProfile] = useState(initialProfile);
+    const [profile, setProfile] = useState<UserProfile>(loadProfile);
+    const [profileForm, setProfileForm] = useState<UserProfile>(profile);
+    const [profileFeedback, setProfileFeedback] = useState<ProfileFeedback | null>(null);
     const [editing, setEditing] = useState(false);
     const [avatar, setAvatar] = useState('');
 
@@ -99,20 +132,42 @@ export default function ProfilePage() {
         }
     }
 
-    function handleProfileChange(
-        field: keyof ProfileData,
-        value: string
+    function handleProfileChange<Field extends keyof UserProfile>(
+        field: Field,
+        value: UserProfile[Field]
     ) {
-        setProfile((previous) => ({
+        setProfileForm((previous) => ({
             ...previous,
             [field]: value,
         }));
+        setProfileFeedback(null);
+    }
+
+    function handleToggleProfileEditing() {
+        setProfileForm({ ...profile });
+        setProfileFeedback(null);
+        setEditing((previous) => !previous);
     }
 
     function handleSaveProfile(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        setEditing(false);
-        alert('Thông tin cá nhân đã được cập nhật (minh họa).');
+        const nextProfile = normalizeUserProfile(profileForm);
+
+        if (!nextProfile.fullName) {
+            setProfileFeedback({ type: 'error', message: 'Vui lòng nhập họ và tên hợp lệ.' });
+            fullNameInputRef.current?.focus();
+            return;
+        }
+
+        try {
+            window.localStorage.setItem(userProfileStorageKey, JSON.stringify(nextProfile));
+            setProfile(nextProfile);
+            setProfileForm(nextProfile);
+            setEditing(false);
+            setProfileFeedback({ type: 'success', message: 'Đã lưu thông tin cá nhân.' });
+        } catch {
+            setProfileFeedback({ type: 'error', message: 'Không thể lưu thông tin cá nhân. Vui lòng thử lại.' });
+        }
     }
 
     function openAddAddress() {
@@ -268,12 +323,12 @@ export default function ProfilePage() {
                                     {avatar ? (
                                         <img src={avatar} alt="Ảnh đại diện" />
                                     ) : (
-                                        <span>NQ</span>
+                                        <span>{getUserInitials(profile.fullName)}</span>
                                     )}
                                 </div>
 
                                 <div>
-                                    <h2>{profile.name}</h2>
+                                    <h2>{profile.fullName}</h2>
                                     <p>{profile.email}</p>
                                 </div>
                             </div>
@@ -331,7 +386,7 @@ export default function ProfilePage() {
 
                                 <button
                                     type="button"
-                                    onClick={() => setEditing(!editing)}
+                                    onClick={handleToggleProfileEditing}
                                 >
                                     {editing ? 'Hủy chỉnh sửa' : '✎ Chỉnh sửa'}
                                 </button>
@@ -343,14 +398,19 @@ export default function ProfilePage() {
                                         <label htmlFor="profile-name">HỌ VÀ TÊN</label>
                                         {editing ? (
                                             <input
+                                                ref={fullNameInputRef}
                                                 id="profile-name"
-                                                value={profile.name}
+                                                name="fullName"
+                                                autoComplete="name"
+                                                maxLength={100}
+                                                required
+                                                value={profileForm.fullName}
                                                 onChange={(event) =>
-                                                    handleProfileChange('name', event.target.value)
+                                                    handleProfileChange('fullName', event.target.value)
                                                 }
                                             />
                                         ) : (
-                                            <strong>{profile.name}</strong>
+                                            <strong>{profile.fullName}</strong>
                                         )}
                                     </div>
 
@@ -369,7 +429,7 @@ export default function ProfilePage() {
                                                 id="profile-phone"
                                                 type="tel"
                                                 placeholder="Nhập số điện thoại"
-                                                value={profile.phone}
+                                                value={profileForm.phone}
                                                 onChange={(event) =>
                                                     handleProfileChange('phone', event.target.value)
                                                 }
@@ -385,13 +445,13 @@ export default function ProfilePage() {
                                             <input
                                                 id="profile-birthday"
                                                 type="date"
-                                                value={profile.birthday}
+                                                value={profileForm.dateOfBirth}
                                                 onChange={(event) =>
-                                                    handleProfileChange('birthday', event.target.value)
+                                                    handleProfileChange('dateOfBirth', event.target.value)
                                                 }
                                             />
                                         ) : (
-                                            <strong>{profile.birthday || 'Chưa cập nhật'}</strong>
+                                            <strong>{profile.dateOfBirth || 'Chưa cập nhật'}</strong>
                                         )}
                                     </div>
 
@@ -400,18 +460,18 @@ export default function ProfilePage() {
                                         {editing ? (
                                             <select
                                                 id="profile-gender"
-                                                value={profile.gender}
+                                                value={profileForm.gender}
                                                 onChange={(event) =>
-                                                    handleProfileChange('gender', event.target.value)
+                                                    handleProfileChange('gender', event.target.value as UserProfile['gender'])
                                                 }
                                             >
                                                 <option value="">Chọn giới tính</option>
-                                                <option value="Nam">Nam</option>
-                                                <option value="Nữ">Nữ</option>
-                                                <option value="Khác">Khác</option>
+                                                <option value="male">Nam</option>
+                                                <option value="female">Nữ</option>
+                                                <option value="other">Khác</option>
                                             </select>
                                         ) : (
-                                            <strong>{profile.gender || 'Chưa cập nhật'}</strong>
+                                            <strong>{genderLabels[profile.gender]}</strong>
                                         )}
                                     </div>
 
@@ -427,6 +487,14 @@ export default function ProfilePage() {
                                     </div>
                                 )}
                             </form>
+                            {profileFeedback && (
+                                <p
+                                    className={`profile-save-feedback profile-save-feedback--${profileFeedback.type}`}
+                                    role={profileFeedback.type === 'error' ? 'alert' : 'status'}
+                                >
+                                    {profileFeedback.message}
+                                </p>
+                            )}
                         </section>
 
                         <section className="profile-panel profile-settings" id="cai-dat">
