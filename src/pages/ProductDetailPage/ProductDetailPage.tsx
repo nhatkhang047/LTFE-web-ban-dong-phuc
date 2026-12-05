@@ -263,7 +263,12 @@ export default function ProductDetailPage() {
                         </div>
 
                         <div className="product-detail-option">
-                            <h3 id="product-size-label">Kích thước:</h3>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                                <h3 id="product-size-label" style={{ marginBottom: 0 }}>Kích thước:</h3>
+                                <Link to="/huong-dan-size" style={{ fontSize: '13px', color: '#5c6e5e', textDecoration: 'underline' }}>
+                                    Bảng quy đổi kích cỡ & Chất liệu
+                                </Link>
+                            </div>
 
                             <div
                                 className="product-detail-sizes"
