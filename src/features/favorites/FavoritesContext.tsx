@@ -22,12 +22,16 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<FavoriteProduct[]>(loadFavorites);
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(favoritesStorageKey, JSON.stringify(favorites));
-    } catch {
-      return;
+    function handleClearUserData() {
+      setFavorites([]);
     }
-  }, [favorites]);
+
+    window.addEventListener('verde:clear-user-data', handleClearUserData);
+
+    return () => {
+      window.removeEventListener('verde:clear-user-data', handleClearUserData);
+    };
+  }, []);
 
   function isFavorite(productId: FavoriteProduct['id']) {
     return favorites.some((favorite) => favorite.id === productId);

@@ -15,4 +15,5 @@ export const PATHS = {
   FORGOT_PASSWORD: '/quen-mat-khau',
   SIZE_GUIDE: '/huong-dan-size',
   CONTACT: '/lien-he',
+  POLICIES_SUPPORT: '/chinh-sach-ho-tro',
 };
