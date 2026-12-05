@@ -1,0 +1,18 @@
+export const PATHS = {
+  HOME: '/',
+  PRODUCTS: '/san-pham',
+  PRODUCT_DETAIL: '/san-pham/:id',
+  SEARCH: '/tim-kiem',
+  FAVORITES: '/yeu-thich',
+  CART: '/gio-hang',
+  CHECKOUT: '/thanh-toan',
+  PAYMENT: '/thanh-toan-b2b',
+  ORDERS: '/don-hang',
+  ORDER_DETAIL: '/don-hang/:orderId',
+  PROFILE: '/tai-khoan',
+  LOGIN: '/dang-nhap',
+  REGISTER: '/dang-ky',
+  FORGOT_PASSWORD: '/quen-mat-khau',
+  SIZE_GUIDE: '/huong-dan-size',
+  CONTACT: '/lien-he',
+};
