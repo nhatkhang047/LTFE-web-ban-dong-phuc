@@ -1,9 +1,13 @@
+import { catalogProducts } from './catalogProducts';
+
 export interface ProductItem {
   id: number;
   name: string;
   price: string;
+  priceValue: number;
   image: string;
   colors?: string[];
+  sizes?: string[];
 }
 
 export interface CollectionItem {
@@ -74,79 +78,22 @@ export const benefitsData: BenefitItem[] = [
   },
 ];
 
-export const newArrivalsData: ProductItem[] = [
-  {
-    id: 1,
-    name: 'Áo lụa gai dẫu thoải mái',
-    price: '$79.00',
-    image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&auto=format&fit=crop&q=80',
-    colors: ['#dfd7cd', '#2b394e', '#596568', '#1f2326'],
-  },
-  {
-    id: 2,
-    name: 'Quần ống rộng mềm mại',
-    price: '$89.00',
-    image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&auto=format&fit=crop&q=80',
-    colors: ['#eee7dc', '#1f2427', '#8e7968'],
-  },
-  {
-    id: 3,
-    name: 'Váy trơn lụa trượt',
-    price: '$99.00',
-    image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&auto=format&fit=crop&q=80',
-    colors: ['#f4eedb', '#181b1d', '#96745f'],
-  },
-  {
-    id: 4,
-    name: 'Áo len dệt sợi gân',
-    price: '$59.00',
-    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80',
-    colors: ['#dfd6ca', '#2b3236', '#875d4a', '#43545b'],
-  },
-];
+function mapCatalogToHomeProduct(product: (typeof catalogProducts)[number]): ProductItem {
+  return {
+    id: product.id,
+    name: product.name,
+    price: product.price,
+    priceValue: product.priceValue,
+    image: product.image,
+    colors: product.colors,
+    sizes: product.sizes,
+  };
+}
 
-export const trendingProductsData: ProductItem[] = [
-  {
-    id: 1,
-    name: 'Blazer cỡ lớn',
-    price: '$129.00',
-    image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&auto=format&fit=crop&q=80',
-    colors: ['#9e7b5f', '#1d2224'],
-  },
-  {
-    id: 2,
-    name: 'Váy midi xếp ly',
-    price: '$85.00',
-    image: 'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600&auto=format&fit=crop&q=80',
-    colors: ['#284e3a', '#1e2022'],
-  },
-  {
-    id: 3,
-    name: 'Giày lười dày',
-    price: '$109.00',
-    image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=600&auto=format&fit=crop&q=80',
-    colors: ['#1c1c1c', '#5a3d28'],
-  },
-  {
-    id: 4,
-    name: 'Vòng cổ xếp lớp',
-    price: '$49.00',
-    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&auto=format&fit=crop&q=80',
-    colors: ['#d4af37'],
-  },
-  {
-    id: 5,
-    name: 'Túi đeo vai có cấu trúc',
-    price: '$119.00',
-    image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&auto=format&fit=crop&q=80',
-    colors: ['#925232', '#1c1c1c'],
-  },
-  {
-    id: 6,
-    name: 'Kính râm mắt mèo',
-    price: '$39.00',
-    image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&auto=format&fit=crop&q=80',
-    colors: ['#1c1c1c', '#795548'],
-  },
-];
+export const newArrivalsData: ProductItem[] = catalogProducts
+  .slice(0, 4)
+  .map(mapCatalogToHomeProduct);
 
+export const trendingProductsData: ProductItem[] = catalogProducts
+  .slice(4, 10)
+  .map(mapCatalogToHomeProduct);

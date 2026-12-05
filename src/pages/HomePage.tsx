@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import ProductCard from '@/components/ProductCard';
@@ -18,7 +19,7 @@ export default function HomePage() {
   const [activeCategory, setActiveCategory] = useState(0);
 
   useEffect(function () {
-    document.title = 'Trang chủ';
+    document.title = 'Trang chủ | VERDE';
     getHomePageData().then(function (data) {
       setCollectionList(data.collections);
       setNewArrivalsList(data.newArrivals);
@@ -142,9 +143,9 @@ export default function HomePage() {
               <h2 className="section-title">SẢN PHẨM MỚI</h2>
               <p className="section-subtitle">Bộ sưu tập Xuân / Hè 2025</p>
             </div>
-            <a href="/san-pham" className="section-link">
+            <Link to="/san-pham" className="section-link">
               XEM TẤT CẢ
-            </a>
+            </Link>
           </div>
 
           <div className="products-grid-4">
@@ -156,7 +157,9 @@ export default function HomePage() {
                   image={product.image}
                   name={product.name}
                   price={product.price}
+                  priceValue={product.priceValue}
                   colors={product.colors}
+                  sizes={product.sizes}
                 />
               );
             })}
@@ -176,9 +179,9 @@ export default function HomePage() {
               <p className="promo-description">
                 Nâng tầm phong cách với những lựa chọn được chúng tôi tuyển chọn.
               </p>
-              <a href="/san-pham" className="promo-link">
+              <Link to="/san-pham" className="promo-link">
                 MUA PHỤ KIỆN →
-              </a>
+              </Link>
             </div>
             <div className="promo-bag-image">
               <img
@@ -198,9 +201,9 @@ export default function HomePage() {
               <p className="promo-description">
                 Lấy cảm hứng, xu hướng và lời khuyên phong cách vượt thời gian.
               </p>
-              <a href="/san-pham" className="promo-link">
-                ĐỌC TẠP CHÍ →
-              </a>
+              <Link to="/huong-dan-size" className="promo-link">
+                XEM BẢNG SIZE & VẢI →
+              </Link>
             </div>
             <div className="promo-model-image">
               <img
@@ -219,9 +222,9 @@ export default function HomePage() {
               <p className="promo-description">
                 Tận hưởng giảm giá lên đến 30% cho một số phong cách được chọn.
               </p>
-              <a href="/san-pham" className="promo-link">
+              <Link to="/san-pham" className="promo-link">
                 MUA SẮM →
-              </a>
+              </Link>
             </div>
             <div className="promo-discount-badge">
               <span className="badge-upto">UP TO</span>
@@ -239,9 +242,9 @@ export default function HomePage() {
               <h2 className="section-title">ĐANG XU HƯỚNG</h2>
               <p className="section-subtitle">Được cộng đồng yêu thích nhất</p>
             </div>
-            <a href="/san-pham" className="section-link">
+            <Link to="/san-pham" className="section-link">
               XEM TẤT CẢ →
-            </a>
+            </Link>
           </div>
 
           <div className="products-grid-6">
@@ -253,7 +256,9 @@ export default function HomePage() {
                   image={product.image}
                   name={product.name}
                   price={product.price}
+                  priceValue={product.priceValue}
                   colors={product.colors}
+                  sizes={product.sizes}
                 />
               );
             })}
