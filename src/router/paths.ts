@@ -9,4 +9,5 @@ export const PATHS = {
   FORGOT_PASSWORD: '/quen-mat-khau',
   PAYMENT: '/thanh-toan',
   SIZE_GUIDE: '/huong-dan-size',
+  CONTACT: '/lien-he',
 };

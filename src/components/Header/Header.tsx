@@ -26,6 +26,7 @@ export default function Header() {
         <a href="#">Phụ kiện</a>
         <Link to="/huong-dan-size">Bảng size & Vải</Link>
         <a href="#">Ưu đãi</a>
+        <Link to="/lien-he">Liên hệ</Link>
       </nav>
 
       <div className="header-utilities">
