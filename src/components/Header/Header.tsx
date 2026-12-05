@@ -67,7 +67,7 @@ export default function Header() {
       <nav className="header-nav" aria-label="Điều hướng chính">
         <a href="#">Mẫu mới</a>
         <a href="#">Bộ sưu tập</a>
-        <Link to="/san-pham" className="header-nav__link--active">Sản phẩm</Link>
+        <Link to="/san-pham" className="header-nav__link">Sản phẩm</Link>
         <a href="#">Phụ kiện</a>
         <Link to="/huong-dan-size">Bảng size & Vải</Link>
         <a href="#">Ưu đãi</a>
