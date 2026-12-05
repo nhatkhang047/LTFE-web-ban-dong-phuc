@@ -41,10 +41,7 @@ export default function ChatbotWidget() {
                 aria-haspopup="dialog"
                 onClick={isOpen ? handleClose : handleOpen}
             >
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M7 18H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3Z" />
-                    <path d="M8 9h8M8 13h5" />
-                </svg>
+                <i className="fa-solid fa-comments" aria-hidden="true"></i>
                 <span>{isOpen ? 'Thu gọn' : 'Chat cùng VERDE'}</span>
             </button>
         </div>

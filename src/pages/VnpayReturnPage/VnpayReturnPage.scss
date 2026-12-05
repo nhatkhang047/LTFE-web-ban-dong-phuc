@@ -1,0 +1,154 @@
+.vnpay-return-page {
+  background-color: #faf9f5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.vnpay-return-container {
+  flex: 1;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 48px 20px 72px;
+  box-sizing: border-box;
+}
+
+.vnpay-return-card {
+  background-color: #ffffff;
+  border: 1px solid #e8e5dd;
+  border-radius: 16px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(24, 34, 29, 0.06);
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #262925;
+  }
+}
+
+.vnpay-status-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+
+  &--loading {
+    background-color: #eff2ec;
+    color: #465440;
+  }
+
+  &--success {
+    background-color: #e6f5ec;
+    color: #1f7a4c;
+  }
+
+  &--error {
+    background-color: #fdecec;
+    color: #c0392b;
+  }
+}
+
+.vnpay-return-subtitle {
+  margin: 0 0 28px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #5e615b;
+}
+
+.vnpay-details-box {
+  background-color: #f1efe9;
+  border: 1px solid #e8e5dd;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 28px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vnpay-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  color: #5e615b;
+
+  strong {
+    color: #262925;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .text-valid {
+    color: #1f7a4c;
+  }
+
+  .text-invalid {
+    color: #c0392b;
+  }
+}
+
+.vnpay-return-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vnpay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+
+  &--primary {
+    background-color: #55644e;
+    color: #ffffff;
+
+    &:hover {
+      background-color: #465440;
+    }
+  }
+
+  &--secondary {
+    background-color: #ffffff;
+    color: #55644e;
+    border: 1px solid #d8d4ca;
+
+    &:hover {
+      background-color: #f1efe9;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .vnpay-return-card {
+    padding: 28px 20px;
+
+    h1 {
+      font-size: 22px;
+    }
+  }
+
+  .vnpay-detail-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}

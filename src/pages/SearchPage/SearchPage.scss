@@ -1,7 +1,7 @@
 .search-page {
   min-height: 100vh;
-  background: #faf9f6;
-  color: #30372d;
+  background: #faf9f5;
+  color: #262925;
 }
 
 .search-main {
@@ -24,7 +24,7 @@
     text-decoration: none;
 
     &:hover {
-      color: #52634b;
+      color: #465440;
     }
   }
 }
@@ -35,7 +35,7 @@
 
   &__subtitle {
     margin-bottom: 12px;
-    color: #87947e;
+    color: #465440;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 3px;
@@ -43,7 +43,7 @@
 
   h1 {
     margin-bottom: 14px;
-    color: #30372d;
+    color: #262925;
     font-family: 'Arial', sans-serif;
     font-size: 36px;
     font-weight: 500;
@@ -93,7 +93,7 @@
 
   h2 {
     margin-bottom: 12px;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: 'Playfair Display', 'Times New Roman', serif;
     font-size: 25px;
     font-weight: 500;
   }
@@ -108,14 +108,14 @@
 
   a {
     padding: 12px 24px;
-    background: #52634b;
+    background: #55644e;
     color: #fff;
     font-size: 12px;
     text-decoration: none;
     transition: background 0.2s;
 
     &:hover {
-      background: #34472d;
+      background: #465440;
     }
   }
 }

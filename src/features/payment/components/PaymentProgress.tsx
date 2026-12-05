@@ -20,7 +20,6 @@ export default function PaymentProgress(props: PaymentProgressProps) {
           <i className="fa-regular fa-calendar-check"></i>
           <h3>Tiến độ thanh toán hợp đồng</h3>
         </div>
-        <span className="contract-code">{order.contractCode}</span>
       </div>
 
       <div className="progress-summary-grid">

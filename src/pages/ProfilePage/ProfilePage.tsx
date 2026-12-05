@@ -4,7 +4,9 @@ import { Link, useLocation } from 'react-router-dom';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import { useFavorites } from '@/features/favorites/FavoritesContext';
-import { useAddressLocations } from '@/hooks/useAddressLocations';
+import { useAuth } from '@/features/auth/AuthContext';
+import { updateUserProfileApi } from '@/api';
+import { useAddressLocations } from './useAddressLocations';
 import type { ShippingAddress as Address } from '@/types/address';
 import type { UserProfile } from '@/types/userProfile';
 import { addressesStorageKey, formatShippingAddress, loadSavedAddresses } from '@/utils/addresses';
@@ -75,6 +77,7 @@ const emptyAddressForm: AddressForm = {
 
 export default function ProfilePage() {
     const { favorites } = useFavorites();
+    const { currentUser, updateCurrentUser } = useAuth();
     const location = useLocation();
     const returnToCheckout = location.state?.returnToCheckout === true;
     const checkoutDraft = parseCheckoutDraft(location.state?.checkoutDraft);
@@ -149,7 +152,7 @@ export default function ProfilePage() {
         setEditing((previous) => !previous);
     }
 
-    function handleSaveProfile(event: FormEvent<HTMLFormElement>) {
+    async function handleSaveProfile(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         const nextProfile = normalizeUserProfile(profileForm);
 
@@ -161,6 +164,20 @@ export default function ProfilePage() {
 
         try {
             window.localStorage.setItem(userProfileStorageKey, JSON.stringify(nextProfile));
+
+            if (currentUser) {
+                const updatedUser = await updateUserProfileApi(currentUser.id, {
+                    fullName: nextProfile.fullName,
+                    email: nextProfile.email,
+                    phone: nextProfile.phone,
+                    gender: nextProfile.gender,
+                    dateOfBirth: nextProfile.dateOfBirth,
+                    company: nextProfile.company,
+                    address: nextProfile.address,
+                });
+                updateCurrentUser(updatedUser);
+            }
+
             setProfile(nextProfile);
             setProfileForm(nextProfile);
             setEditing(false);

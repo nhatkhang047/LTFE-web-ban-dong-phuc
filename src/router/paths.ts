@@ -1,11 +1,13 @@
 export const PATHS = {
   HOME: '/',
+  DESIGN: '/tu-thiet-ke',
   PRODUCTS: '/san-pham',
   PRODUCT_DETAIL: '/san-pham/:id',
   SEARCH: '/tim-kiem',
   FAVORITES: '/yeu-thich',
   CART: '/gio-hang',
   CHECKOUT: '/thanh-toan',
+  VNPAY_RETURN: '/thanh-toan/vnpay-return',
   PAYMENT: '/thanh-toan-b2b',
   ORDERS: '/don-hang',
   ORDER_DETAIL: '/don-hang/:orderId',
@@ -15,5 +17,7 @@ export const PATHS = {
   FORGOT_PASSWORD: '/quen-mat-khau',
   SIZE_GUIDE: '/huong-dan-size',
   CONTACT: '/lien-he',
+  CHAT: '/chat',
+  ADMIN_CHAT: '/quan-tri/chat',
   POLICIES_SUPPORT: '/chinh-sach-ho-tro',
 };

@@ -2,7 +2,7 @@ export type OrderStatus = 'pending' | 'processing' | 'shipping' | 'delivered' | 
 
 export type OrderStatusFilter = 'all' | OrderStatus;
 
-export type OrderPaymentMethod = 'cod' | 'bank_transfer';
+export type OrderPaymentMethod = 'cod' | 'bank_transfer' | 'vnpay';
 
 export type OrderPaymentStatus = 'unpaid' | 'paid';
 

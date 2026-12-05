@@ -38,17 +38,18 @@
     gap: 12px;
     min-height: 52px;
     padding: 14px 20px;
-    border: 1px solid $color-olive;
+    border: 1px solid $color-charcoal;
     border-radius: 28px;
-    background: $color-olive;
+    background: $color-charcoal;
     color: #fff;
-    box-shadow: 0 5px 20px #24331a26;
+    box-shadow: 0 5px 20px rgba(22, 25, 24, 0.16);
     font-size: 14px;
     font-weight: 500;
-    transition: background-color 150ms;
+    transition: background-color 150ms, border-color 150ms;
 
     &:hover {
-        background: $color-olive-hover;
+        border-color: $color-emerald;
+        background: $color-emerald;
     }
 }
 
@@ -73,7 +74,7 @@
         align-items: center;
         gap: 12px;
         padding: 20px;
-        background: $color-olive;
+        background: $color-charcoal;
         color: #fff;
     }
 
@@ -88,7 +89,7 @@
 
         p {
             margin-top: 4px;
-            color: #e4eadf;
+            color: #d6ddd0;
             font-size: 12px;
         }
     }
@@ -155,7 +156,7 @@
 
     &__bubble {
         padding: 14px 16px;
-        border: 1px solid #e5e9e0;
+        border: 1px solid #eff2ec;
         border-radius: 4px 14px 14px;
         background: $color-bg-white;
         color: $color-text-secondary;
@@ -191,7 +192,7 @@
         padding: 12px;
         border: 1px solid $color-border-dark;
         border-radius: 10px;
-        background: #fdfdfb;
+        background: #ffffff;
 
         &:focus-within {
             border-color: $color-olive;
@@ -240,8 +241,8 @@
     font-size: 14px;
 
     &:disabled {
-        background: #e2e7dd;
-        color: #6d7768;
+        background: #d6ddd0;
+        color: #5e615b;
         cursor: default;
     }
 }

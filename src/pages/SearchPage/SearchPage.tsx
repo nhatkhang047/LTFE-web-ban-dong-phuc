@@ -1,94 +1,100 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import ProductCard from '@/components/ProductCard';
-import { catalogProducts } from '@/mock/catalogProducts';
+import { searchProducts } from '@/api';
+import type { CatalogProduct } from '@/types/catalog';
 import './SearchPage.scss';
 
-function normalizeText(value: string) {
-    return value
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/đ/g, 'd')
-        .replace(/Đ/g, 'D')
-        .toLowerCase()
-        .trim();
-}
-
 export default function SearchPage() {
-    const [searchParams] = useSearchParams();
-    const keyword = searchParams.get('q') ?? '';
+  const [searchParams] = useSearchParams();
+  const keyword = searchParams.get('q') || '';
 
-    const normalizedKeyword = normalizeText(keyword);
+  const [searchResults, setSearchResults] = useState<CatalogProduct[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-    const searchResults = catalogProducts.filter((product) => {
-        const searchableText = normalizeText(
-            `${product.name} ${product.category} ${product.material} ${product.description}`
-        );
+  useEffect(
+    function () {
+      document.title = 'Tìm kiếm: ' + keyword + ' | VERDE';
 
-        return searchableText.includes(normalizedKeyword);
-    });
+      let isActive = true;
+      setIsLoading(true);
 
-    useEffect(() => {
-        document.title = `Tìm kiếm: ${keyword} | VERDE`;
-    }, [keyword]);
+      searchProducts(keyword).then(function (fetchedResults) {
+        if (isActive) {
+          setSearchResults(fetchedResults);
+          setIsLoading(false);
+        }
+      });
 
-    return (
-        <div className="search-page">
-            <Header />
+      return function () {
+        isActive = false;
+      };
+    },
+    [keyword]
+  );
 
-            <main className="search-main">
-                <nav className="search-breadcrumb" aria-label="Đường dẫn trang">
-                    <Link to="/">Trang chủ</Link>
-                    <span>/</span>
-                    <span>Tìm kiếm</span>
-                </nav>
+  return (
+    <div className="search-page">
+      <Header />
 
-                <section className="search-heading">
-                    <p className="search-heading__subtitle">VERDE COLLECTION</p>
-                    <h1>Kết quả tìm kiếm</h1>
-                    <p>
-                        Từ khóa: <strong>{keyword}</strong>
-                    </p>
-                    <span>{searchResults.length} sản phẩm được tìm thấy</span>
-                </section>
+      <main className="search-main">
+        <nav className="search-breadcrumb" aria-label="Đường dẫn trang">
+          <Link to="/">Trang chủ</Link>
+          <span>/</span>
+          <span>Tìm kiếm</span>
+        </nav>
 
-                {searchResults.length > 0 ? (
-                    <div className="search-product-grid">
-                        {searchResults.map((product) => (
-                            <ProductCard
-                                key={product.id}
-                                id={product.id}
-                                image={product.image}
-                                name={product.name}
-                                price={product.price}
-                                colors={product.colors}
-                                sizes={product.sizes}
-                                priceValue={product.priceValue}
-                            />
-                        ))}
-                    </div>
-                ) : (
-                    <div className="search-empty">
-                        <div className="search-empty__icon">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="10.5" cy="10.5" r="6" />
-                                <path d="m15 15 5 5" />
-                            </svg>
-                        </div>
+        <section className="search-heading">
+          <p className="search-heading__subtitle">VERDE COLLECTION</p>
+          <h1>Kết quả tìm kiếm</h1>
+          <p>
+            Từ khóa: <strong>{keyword}</strong>
+          </p>
+          <span>{searchResults.length} sản phẩm được tìm thấy</span>
+        </section>
 
-                        <h2>Không tìm thấy sản phẩm</h2>
-                        <p>
-                            Rất tiếc, chúng tôi không tìm thấy sản phẩm phù hợp với từ khóa
-                            "{keyword}".
-                        </p>
-                        <Link to="/san-pham">Khám phá tất cả sản phẩm</Link>
-                    </div>
-                )}
-            </main>
+        {isLoading ? (
+          <div className="search-empty" role="status">
+            <i className="fa-solid fa-spinner fa-spin"></i>
+            <p>Đang tìm kiếm sản phẩm...</p>
+          </div>
+        ) : searchResults.length > 0 ? (
+          <div className="search-product-grid">
+            {searchResults.map(function (product) {
+              return (
+                <ProductCard
+                  key={product.id}
+                  id={product.id}
+                  image={product.image}
+                  name={product.name}
+                  price={product.price}
+                  colors={product.colors}
+                  sizes={product.sizes}
+                  priceValue={product.priceValue}
+                  category={product.category}
+                  material={product.material}
+                />
+              );
+            })}
+          </div>
+        ) : (
+          <div className="search-empty">
+            <div className="search-empty__icon">
+              <i className="fa-solid fa-magnifying-glass"></i>
+            </div>
 
-            <Footer />
-        </div>
-    );
+            <h2>Không tìm thấy sản phẩm</h2>
+            <p>
+              Rất tiếc, chúng tôi không tìm thấy sản phẩm phù hợp với từ khóa &quot;{keyword}&quot;.
+            </p>
+            <Link to="/san-pham">Khám phá tất cả sản phẩm</Link>
+          </div>
+        )}
+      </main>
+
+      <Footer />
+    </div>
+  );
 }

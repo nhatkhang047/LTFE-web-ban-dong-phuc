@@ -82,7 +82,7 @@ export function isOrder(value: unknown): value is Order {
     || value.currency !== 'VND'
     || !isAmount(value.subtotal) || !isAmount(value.shippingFee)
     || !isAmount(value.discountAmount) || !isAmount(value.totalAmount)
-    || (value.paymentMethod !== 'cod' && value.paymentMethod !== 'bank_transfer')
+    || (value.paymentMethod !== 'cod' && value.paymentMethod !== 'bank_transfer' && value.paymentMethod !== 'vnpay')
     || (value.paymentStatus !== 'unpaid' && value.paymentStatus !== 'paid')
     || typeof value.note !== 'string'
     || typeof value.cancellationReason !== 'string'

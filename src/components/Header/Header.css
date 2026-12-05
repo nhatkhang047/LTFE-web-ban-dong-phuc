@@ -7,15 +7,15 @@
   align-items: center;
   gap: 20px;
   padding: 0 clamp(20px, 2.8vw, 40px);
-  border-bottom: 1px solid #eae8e2;
-  background: #faf9f6;
-  color: #63635c;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-body);
+  color: var(--color-text-secondary);
   position: relative;
   z-index: 20;
 }
 
 .header-logo {
-  color: #2f382e;
+  color: var(--color-text-primary);
   font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(24px, 2.35vw, 36px);
   font-weight: 600;
@@ -25,7 +25,7 @@
 }
 
 .header-logo span {
-  color: #617359;
+  color: var(--color-emerald);
   letter-spacing: 0;
 }
 
@@ -39,7 +39,7 @@
 .header-nav a {
   padding: 9px 0;
   border-bottom: 2px solid transparent;
-  color: #7c7a72;
+  color: var(--color-text-secondary);
   font-size: 11px;
   font-weight: 500;
   line-height: 1.4;
@@ -50,13 +50,13 @@
 }
 
 .header-nav a:hover {
-  color: #374532;
-  border-bottom-color: #a4af9e;
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-sage-light);
 }
 
 .header-nav .header-nav__link--active {
-  border-bottom-color: #586e4f;
-  color: #30372d;
+  border-bottom-color: var(--color-emerald);
+  color: var(--color-text-primary);
   font-weight: 700;
 }
 
@@ -73,14 +73,14 @@
   display: flex;
   align-items: center;
   padding: 0 12px;
-  border: 1px solid #e6e3dc;
+  border: 1px solid var(--color-border-dark);
   border-radius: 20px;
-  background: #f6f5f2;
+  background: var(--color-bg-white);
   box-sizing: border-box;
 }
 
 .header-search:focus-within {
-  border-color: #8a9a80;
+  border-color: var(--color-emerald);
 }
 
 .header-search > button {
@@ -128,7 +128,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #6a6a60;
+  color: var(--color-text-secondary);
 }
 
 .header-icon i,
@@ -142,8 +142,10 @@
   top: -1px;
   right: -4px;
   min-width: 10px;
-  background: #faf9f6;
+  background: var(--color-bg-body);
+  color: var(--color-text-primary);
   font-size: 10px;
+  font-weight: 600;
   line-height: 1.2;
   text-align: center;
 }
@@ -153,7 +155,7 @@
   align-items: center;
   gap: 10px;
   min-height: 32px;
-  color: #52634b;
+  color: var(--color-text-primary);
 }
 
 .header-cart__bag {
@@ -170,27 +172,28 @@
   height: 18px;
   display: grid;
   place-items: center;
-  border: 2px solid #faf9f6;
+  border: 2px solid var(--color-bg-body);
   border-radius: 50%;
-  background: #5b6d51;
+  background: var(--color-accent-warm);
   color: #fff;
   font-size: 10px;
   line-height: 1;
 }
 
 .header-cart__total {
-  color: #5c5d54;
+  color: var(--color-text-secondary);
   font-size: 12px;
+  font-weight: 500;
   white-space: nowrap;
 }
 
 .header-icon:hover,
 .header-cart:hover {
-  color: #34472d;
+  color: var(--color-emerald);
 }
 
 .header :is(a, button):focus-visible {
-  outline: 2px solid #718567;
+  outline: 2px solid var(--color-emerald);
   outline-offset: 4px;
 }
 
@@ -215,34 +218,35 @@
 }
 
 .header-auth__login {
-  border: 1px solid #617359;
+  border: 1px solid var(--color-border-dark);
   background: transparent;
-  color: #52634b;
+  color: var(--color-text-primary);
 }
 
 .header-auth__login:hover {
-  background: #f0f2ed;
+  border-color: var(--color-charcoal);
+  background: var(--color-bg-subtle);
 }
 
 .header-auth__register {
-  border: 1px solid #52634b;
-  background: #52634b;
+  border: 1px solid var(--color-charcoal);
+  background: var(--color-charcoal);
   color: #fff;
 }
 
 .header-auth__register:hover {
-  border-color: #34472d;
-  background: #34472d;
+  border-color: var(--color-emerald);
+  background: var(--color-emerald);
   color: #fff;
 }
 
 .header-logout {
   min-height: 36px;
   padding: 0 15px;
-  border: 1px solid #a65d52;
+  border: 1px solid #b83227;
   border-radius: 20px;
   background: transparent;
-  color: #a65d52;
+  color: #b83227;
   font-family: inherit;
   font-size: 11px;
   font-weight: 600;
@@ -252,7 +256,7 @@
 }
 
 .header-logout:hover {
-  background: #a65d52;
+  background: #b83227;
   color: #fff;
 }
 
@@ -368,6 +372,11 @@
   color: #88867d;
   font-size: 12px;
   text-align: center;
+}
+
+@media (min-width: 1181px) and (max-width: 1540px) {
+  .header-nav { flex-wrap: wrap; gap: 0 14px; }
+  .header-nav a { letter-spacing: 0.8px; }
 }
 
 @media (max-width: 1180px) {

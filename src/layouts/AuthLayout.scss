@@ -3,8 +3,8 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #fafaf8;
-  color: #243a38;
+  background: #faf9f5;
+  color: #262925;
 }
 
 .auth-header {
@@ -30,7 +30,7 @@
     height: 40px;
     padding: 6px;
     border-radius: 12px;
-    background: #254d45;
+    background: #55644e;
 
     svg {
       width: 100%;
@@ -43,7 +43,7 @@
   }
 
   &__dot {
-    color: #b68c54;
+    color: #b86b43;
   }
 }
 
@@ -65,7 +65,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   overflow: hidden;
-  border: 1px solid #e7e9e3;
+  border: 1px solid #e8e5dd;
   border-radius: 20px;
   background: #fff;
   box-shadow: 0 16px 60px #243a3807;
@@ -76,11 +76,11 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 46px 42px 30px;
-  background: #eeeee5;
+  background: #f1efe9;
 
   &__eyebrow {
     margin-bottom: 18px;
-    color: #667261;
+    color: #465440;
     font-size: 11px;
     font-weight: 650;
     letter-spacing: 1.7px;
@@ -178,7 +178,7 @@
     }
 
     &:focus {
-      border-color: #386556;
+      border-color: #465440;
       box-shadow: 0 0 0 3px #38655614;
     }
   }
@@ -217,14 +217,14 @@
     }
 
     &:hover {
-      background: #f2f5f1;
+      background: #eff2ec;
     }
   }
 
   &__forgot-password {
     align-self: flex-end;
     margin-top: -8px;
-    color: #254d45;
+    color: #55644e;
     font-size: 13px;
     font-weight: 600;
 
@@ -243,7 +243,7 @@
     justify-content: center;
     gap: 12px;
     border-radius: 8px;
-    background: #254d45;
+    background: #55644e;
     color: #fff;
     font-size: 14px;
     font-weight: 600;
@@ -255,7 +255,7 @@
     }
 
     &:hover {
-      background: #1b3d36;
+      background: #55644e;
     }
   }
 }
@@ -276,7 +276,7 @@
       content: '';
       flex: 1;
       height: 1px;
-      background: #e7e9e3;
+      background: #e8e5dd;
     }
   }
 
@@ -306,7 +306,7 @@
 
     &:hover {
       border-color: #b4c2b8;
-      background: #f2f5f1;
+      background: #eff2ec;
     }
   }
 }
@@ -319,7 +319,7 @@
 
   a {
     margin-left: 3px;
-    color: #254d45;
+    color: #55644e;
     font-weight: 650;
 
     &:hover {
@@ -330,7 +330,7 @@
 }
 
 .auth-page :is(button, a):focus-visible {
-  outline: 3px solid #b68c54;
+  outline: 3px solid #b86b43;
   outline-offset: 3px;
 }
 
@@ -361,5 +361,52 @@
     background: #eef8f1;
     border: 1px solid #bbf7d0;
     color: #15803d;
+  }
+}
+
+.auth-form__options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: -4px;
+
+  .auth-form__forgot-password {
+    margin-top: 0;
+  }
+}
+
+.auth-remember-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #465440;
+  cursor: pointer;
+
+  input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    height: auto;
+    accent-color: #55644e;
+    cursor: pointer;
+  }
+}
+
+.auth-demo-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f1efe9;
+  color: #465440;
+  font-size: 12px;
+
+  i {
+    color: #55644e;
   }
 }

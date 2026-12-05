@@ -1,3 +1,5 @@
+import { paymentMethodOptions } from '@/mock/paymentData';
+
 interface PaymentMethodSelectProps {
   selectedMethod: string;
   onSelectMethod: (methodId: string) => void;
@@ -6,27 +8,6 @@ interface PaymentMethodSelectProps {
 export default function PaymentMethodSelect(props: PaymentMethodSelectProps) {
   const selectedMethod = props.selectedMethod;
   const onSelectMethod = props.onSelectMethod;
-
-  const paymentMethodList = [
-    {
-      id: 'bank',
-      title: 'Chuyển khoản ngân hàng',
-      description: 'Ủy nhiệm chi / Mobile Banking đối soát tự động',
-      iconClass: 'fa-solid fa-building-columns',
-    },
-    {
-      id: 'vietqr',
-      title: 'Quét mã VietQR',
-      description: 'Tự động điền số tiền và mã đơn hàng chính xác',
-      iconClass: 'fa-solid fa-qrcode',
-    },
-    {
-      id: 'online',
-      title: 'Thanh toán trực tuyến',
-      description: 'Thẻ Doanh nghiệp / Visa, Master qua OnePay/VNPay',
-      iconClass: 'fa-regular fa-credit-card',
-    },
-  ];
 
   return (
     <div className="payment-card">
@@ -39,7 +20,7 @@ export default function PaymentMethodSelect(props: PaymentMethodSelectProps) {
       </div>
 
       <div className="payment-methods-grid">
-        {paymentMethodList.map(function (method) {
+        {paymentMethodOptions.map(function (method) {
           let itemClass = 'method-item';
           let radioClass = 'method-radio';
 

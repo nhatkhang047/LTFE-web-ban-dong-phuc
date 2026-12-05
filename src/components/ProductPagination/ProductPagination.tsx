@@ -1,29 +1,33 @@
+import ReactPaginate from 'react-paginate';
 import './ProductPagination.scss';
 
-type ProductPaginationProps = {
+interface ProductPaginationProps {
   currentPage: number;
   totalItems: number;
   itemsPerPage: number;
   onPageChange: (page: number) => void;
   itemLabel?: string;
   navigationLabel?: string;
-};
+}
 
-export default function ProductPagination({
-  currentPage,
-  totalItems,
-  itemsPerPage,
-  onPageChange,
-  itemLabel = 'sản phẩm',
-  navigationLabel = 'Chuyển trang sản phẩm',
-}: ProductPaginationProps) {
+export default function ProductPagination(props: ProductPaginationProps) {
+  const currentPage = props.currentPage;
+  const totalItems = props.totalItems;
+  const itemsPerPage = props.itemsPerPage;
+  const itemLabel = props.itemLabel ? props.itemLabel : 'sản phẩm';
+  const navigationLabel = props.navigationLabel ? props.navigationLabel : 'Chuyển trang sản phẩm';
+
   const totalPages = Math.ceil(totalItems / itemsPerPage);
   const firstItem = (currentPage - 1) * itemsPerPage + 1;
   const lastItem = Math.min(currentPage * itemsPerPage, totalItems);
-  const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1);
 
   if (totalItems === 0) {
     return null;
+  }
+
+  function handlePageClick(selectedItem: { selected: number }) {
+    const nextPage = selectedItem.selected + 1;
+    props.onPageChange(nextPage);
   }
 
   return (
@@ -31,6 +35,7 @@ export default function ProductPagination({
       <p className="product-pagination__summary" role="status">
         Hiển thị {firstItem}–{lastItem} trong {totalItems} {itemLabel}
       </p>
+
       <div
         className="product-pagination__progress"
         role="progressbar"
@@ -42,43 +47,31 @@ export default function ProductPagination({
         <span style={{ width: `${(lastItem / totalItems) * 100}%` }} />
       </div>
 
-      <nav className="product-pagination__controls" aria-label={navigationLabel}>
-        <button
-          className="product-pagination__arrow"
-          type="button"
-          aria-label="Trang trước"
-          disabled={currentPage === 1}
-          onClick={() => onPageChange(currentPage - 1)}
-        >
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="m12 5-5 5 5 5" />
-          </svg>
-        </button>
-
-        {pageNumbers.map((page) => (
-          <button
-            className="product-pagination__number"
-            key={page}
-            type="button"
-            aria-label={`Trang ${page}`}
-            aria-current={currentPage === page ? 'page' : undefined}
-            onClick={() => onPageChange(page)}
-          >
-            {page}
-          </button>
-        ))}
-
-        <button
-          className="product-pagination__arrow"
-          type="button"
-          aria-label="Trang sau"
-          disabled={currentPage === totalPages}
-          onClick={() => onPageChange(currentPage + 1)}
-        >
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="m8 5 5 5-5 5" />
-          </svg>
-        </button>
+      <nav aria-label={navigationLabel}>
+        <ReactPaginate
+          pageCount={totalPages}
+          forcePage={currentPage - 1}
+          onPageChange={handlePageClick}
+          pageRangeDisplayed={3}
+          marginPagesDisplayed={1}
+          previousLabel={<i className="fa-solid fa-chevron-left"></i>}
+          nextLabel={<i className="fa-solid fa-chevron-right"></i>}
+          breakLabel="..."
+          containerClassName="product-pagination__controls"
+          pageClassName="product-pagination__item"
+          pageLinkClassName="product-pagination__number"
+          activeLinkClassName="product-pagination__number--active"
+          previousClassName="product-pagination__item"
+          previousLinkClassName="product-pagination__arrow"
+          nextClassName="product-pagination__item"
+          nextLinkClassName="product-pagination__arrow"
+          breakClassName="product-pagination__item"
+          breakLinkClassName="product-pagination__break"
+          disabledClassName="product-pagination__item--disabled"
+          previousAriaLabel="Trang trước"
+          nextAriaLabel="Trang sau"
+          renderOnZeroPageCount={null}
+        />
       </nav>
     </div>
   );

@@ -17,6 +17,7 @@ type OrdersContextValue = {
   storageError: string | null;
   getOrderById: (orderId: string) => Order | undefined;
   getOrderByCode: (code: string) => Order | undefined;
+  addOrder: (newOrder: Order) => Order;
   updateOrder: (order: Order) => void;
   cancelOrder: (orderId: string, reason: string) => void;
 };
@@ -74,6 +75,32 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
     return findOrderByCode(ordersRef.current, code);
   }
 
+  function addOrder(newOrder: Order): Order {
+    if (!initialState.canPersist) {
+      throw new Error('Chưa thể tạo đơn hàng khi dữ liệu đơn hàng chưa đọc được.');
+    }
+
+    if (!isOrder(newOrder)) {
+      throw new Error('Thông tin đơn hàng mới không hợp lệ.');
+    }
+
+    const clonedOrder = cloneOrder(newOrder);
+    const nextOrders = [clonedOrder, ...ordersRef.current];
+
+    try {
+      window.localStorage.setItem(ordersStorageKey, JSON.stringify(nextOrders));
+    } catch {
+      const message = 'Không thể lưu đơn hàng mới. Vui lòng thử lại.';
+      setStorageError(message);
+      throw new Error(message);
+    }
+
+    ordersRef.current = nextOrders;
+    setOrders(nextOrders);
+    setStorageError(null);
+    return clonedOrder;
+  }
+
   function updateOrder(updatedOrder: Order) {
     if (!initialState.canPersist) {
       throw new Error('Chưa thể cập nhật khi dữ liệu đơn hàng chưa đọc được.');
@@ -122,7 +149,7 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <OrdersContext.Provider value={{ orders, storageError, getOrderById, getOrderByCode, updateOrder, cancelOrder }}>
+    <OrdersContext.Provider value={{ orders, storageError, getOrderById, getOrderByCode, addOrder, updateOrder, cancelOrder }}>
       {children}
     </OrdersContext.Provider>
   );

@@ -27,7 +27,7 @@
     min-height: 44px;
     padding: 9px 14px;
     border-radius: 8px;
-    background: #2f302b;
+    background: #55644e;
     color: #fff;
     font-size: 11px;
     letter-spacing: 0.5px;
@@ -42,7 +42,7 @@
     }
 
     &:hover {
-      background: #44493d;
+      background: #465440;
     }
   }
 
@@ -52,7 +52,7 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: #64755b;
+    background: #465440;
     font-size: 10px;
   }
 
@@ -109,7 +109,7 @@
 
   &__reset {
     margin-left: 8px;
-    color: #6a7761;
+    color: #465440;
     font-size: 11px;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -177,14 +177,14 @@
   }
 
   &:hover {
-    border-color: #bdc7b4;
-    background: #fdfefa;
+    border-color: #465440;
+    background: #ffffff;
   }
 
   &:focus-within {
-    border-color: #829573;
+    border-color: #465440;
     background: #fff;
-    box-shadow: 0 0 0 3px #73856b18;
+    box-shadow: 0 0 0 3px rgba(35, 107, 78, 0.12);
   }
 
   .catalog-page & select:focus-visible {
@@ -209,8 +209,8 @@
     color: #aaa69d;
 
     &[aria-pressed='true'] {
-      background: #f0f0e9;
-      color: #3d4437;
+      background: #eff2ec;
+      color: #465440;
     }
   }
 
@@ -239,7 +239,7 @@
   }
 
   &:hover {
-    background: #e2e5dc;
-    color: #414c39;
+    background: #eff2ec;
+    color: #465440;
   }
 }

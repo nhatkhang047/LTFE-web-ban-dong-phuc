@@ -11,15 +11,16 @@
 
   &__progress {
     width: 384px;
+    max-width: 100%;
     height: 4px;
     margin: 20px 0 36px;
     overflow: hidden;
-    background: #e8e6e0;
+    background: #e8e5dd;
 
     span {
       display: block;
       height: 100%;
-      background: #63775a;
+      background: #465440;
       transition: width 180ms;
     }
   }
@@ -29,45 +30,54 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__item {
+    display: flex;
   }
 
   &__number,
-  &__arrow {
+  &__arrow,
+  &__break {
     display: grid;
     place-items: center;
     width: 36px;
     height: 40px;
     color: #77766c;
     font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
     transition: background-color 150ms, color 150ms;
 
-    &:hover:not(:disabled) {
-      background: #eeece5;
-      color: #374532;
-    }
-
-    &:disabled {
-      color: #c7c2b8;
-      cursor: default;
+    &:hover {
+      background: #f1efe9;
+      color: #465440;
     }
   }
 
-  &__number[aria-current='page'] {
-    background: #30312c;
+  &__number--active {
+    background: #55644e;
     color: #fff;
 
     &:hover {
-      background: #30312c;
+      background: #465440;
       color: #fff;
     }
   }
 
-  &__arrow svg {
-    width: 15px;
-    height: 15px;
-    stroke: currentColor;
-    stroke-width: 1.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  &__item--disabled {
+    .product-pagination__arrow {
+      color: #c7c2b8;
+      cursor: default;
+      pointer-events: none;
+    }
+  }
+
+  &__arrow i {
+    font-size: 12px;
+    line-height: 1;
   }
 }

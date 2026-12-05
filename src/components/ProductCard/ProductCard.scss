@@ -17,6 +17,61 @@
     text-decoration: none;
   }
 
+  &__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: rgba(249, 248, 246, 0.94);
+    color: #465440;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    pointer-events: none;
+
+    i {
+      font-size: 10px;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #727a71;
+  }
+
+  &__meta-dot {
+    color: #b5b8ae;
+  }
+
+  &__price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0 10px 0;
+  }
+
+  &__wholesale {
+    font-size: 11px;
+    font-weight: 600;
+    color: #b86b43;
+    background: #faf2ec;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
   &__options {
     display: flex;
     align-items: center;
@@ -35,9 +90,10 @@
     select {
       padding: 5px;
       border: 1px solid #dedfd5;
-      border-radius: 3px;
+      border-radius: 4px;
       background: #fff;
       font-size: 11px;
+      cursor: pointer;
     }
   }
 
@@ -45,28 +101,28 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     width: 100%;
     min-height: 42px;
     margin-top: 12px;
     padding: 10px 14px;
-    border: 1px solid #607354;
-    border-radius: 4px;
-    background: #52664b;
+    border: 1px solid #55644e;
+    border-radius: 6px;
+    background: #55644e;
     color: #fff;
     font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 
-    svg {
-      width: 17px;
-      height: 17px;
-      stroke: currentColor;
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    i {
+      font-size: 13px;
+      line-height: 1;
     }
 
     &:hover:not(:disabled) {
-      background: #3d5038;
+      background: #465440;
+      border-color: #465440;
     }
 
     &:disabled {
@@ -78,7 +134,7 @@
   &__cart-feedback {
     min-height: 18px;
     margin-top: 6px;
-    color: #607354;
+    color: #465440;
     font-size: 11px;
     text-align: center;
   }
@@ -107,27 +163,23 @@
       position: absolute;
       top: 12px;
       right: 12px;
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: none;
-      background-color: rgba(255, 255, 255, 0.9);
+      background-color: rgba(255, 255, 255, 0.92);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 18px;
+      font-size: 16px;
       color: #333333;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
       transition: all 0.2s ease;
 
-      svg {
-        width: 19px;
-        height: 19px;
-        stroke: currentColor;
-        stroke-width: 1.5;
-        stroke-linecap: round;
-        stroke-linejoin: round;
+      i {
+        font-size: 16px;
+        line-height: 1;
       }
 
       &:hover {
@@ -143,20 +195,28 @@
 
   .info-box {
     padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 
     .product-name {
-      font-size: 17px;
-      font-weight: 400;
+      font-size: 15px;
+      font-weight: 600;
       color: #1a1a1a;
       margin: 0;
       line-height: 1.4;
+      min-height: 42px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .product-price {
-      font-size: 17px;
-      color: #555555;
-      margin: 4px 0 10px 0;
-      font-weight: 400;
+      font-size: 16px;
+      color: #262925;
+      margin: 0;
+      font-weight: 700;
     }
 
     .color-list {
@@ -168,7 +228,7 @@
         width: 14px;
         height: 14px;
         border-radius: 50%;
-        border: none;
+        border: 1px solid rgba(0, 0, 0, 0.12);
         cursor: pointer;
         padding: 0;
         transition: transform 0.15s ease, outline 0.15s ease;
@@ -178,7 +238,7 @@
         }
 
         &.active {
-          outline: 1.5px solid #888888;
+          outline: 1.5px solid #465440;
           outline-offset: 2.5px;
         }
       }

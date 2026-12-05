@@ -29,25 +29,25 @@ export const collectionsData: CollectionItem[] = [
     id: 1,
     title: 'TỐI GIẢN THÀNH PHỐ',
     description: 'Sạch sẽ. Hiện đại. Vượt thời gian.',
-    image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&auto=format&fit=crop&q=80',
+    image: 'https://dongphuchaianh.vn/wp-content/uploads/2026/10/cover-danh-muc-dong-phuc-polo.png',
   },
   {
     id: 2,
     title: 'CUỐI TUẦN THOẢI MÁI',
     description: 'Những món đồ thoải mái cho những ngày dễ dàng.',
-    image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&auto=format&fit=crop&q=80',
+    image: 'https://dongphuchaianh.vn/wp-content/uploads/2025/12/cover-danh-muc-dong-phuc-teambuilding.jpg',
   },
   {
     id: 3,
     title: 'BỘ SƯU TẬP SẮC SẢO',
     description: 'Phong cách may đo mang lại sự tự tin.',
-    image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&auto=format&fit=crop&q=80',
+    image: 'https://dongphuchaianh.vn/wp-content/uploads/2022/04/dong-phuc-cong-so.jpg',
   },
   {
     id: 4,
     title: 'MÀU HOÀNG HÔN',
     description: 'Tông màu ấm cho những giờ vàng.',
-    image: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=600&auto=format&fit=crop&q=80',
+    image: 'https://dongphuchaianh.vn/wp-content/uploads/2026/10/cover-danh-muc-dong-phuc-ao-khoac.png',
   },
 ];
 
@@ -97,3 +97,39 @@ export const newArrivalsData: ProductItem[] = catalogProducts
 export const trendingProductsData: ProductItem[] = catalogProducts
   .slice(4, 10)
   .map(mapCatalogToHomeProduct);
+
+export interface HomeBenefitItem {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export const homeBenefits: HomeBenefitItem[] = [
+  {
+    icon: 'fa-solid fa-leaf',
+    title: 'Chất liệu chọn lọc',
+    description: 'Nhiều lựa chọn vải phù hợp với nhu cầu sử dụng và ngân sách.',
+  },
+  {
+    icon: 'fa-solid fa-pen-ruler',
+    title: 'Thiết kế theo yêu cầu',
+    description: 'Tư vấn màu sắc, kiểu dáng và vị trí in thêu logo doanh nghiệp.',
+  },
+  {
+    icon: 'fa-solid fa-circle-check',
+    title: 'Đồng bộ nhận diện',
+    description: 'Tạo hình ảnh chuyên nghiệp, thống nhất cho đội ngũ của bạn.',
+  },
+  {
+    icon: 'fa-solid fa-headset',
+    title: 'Hỗ trợ tận tâm',
+    description: 'Đồng hành từ khâu chọn mẫu đến khi hoàn tất đơn hàng.',
+  },
+];
+
+export const homeProcessSteps: [string, string, string][] = [
+  ['01', 'Tiếp nhận nhu cầu', 'Chia sẻ số lượng, mục đích sử dụng và phong cách mong muốn.'],
+  ['02', 'Tư vấn mẫu & chất liệu', 'Lựa chọn kiểu dáng, màu sắc, chất vải và phương án in thêu.'],
+  ['03', 'Xác nhận thiết kế', 'Thống nhất mẫu đồng phục và thông tin đơn hàng.'],
+  ['04', 'Hoàn thiện & giao hàng', 'Theo dõi tiến độ và nhận sản phẩm theo thỏa thuận.'],
+];

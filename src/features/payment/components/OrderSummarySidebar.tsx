@@ -4,6 +4,9 @@ import { PaymentOrder } from '@/mock';
 interface OrderSummarySidebarProps {
   order: PaymentOrder;
   selectedOption: 'deposit' | 'full';
+  selectedMethod?: string;
+  isSubmitting?: boolean;
+  errorMessage?: string;
   onSubmitPayment?: () => void;
   onBackToOrder?: () => void;
 }
@@ -46,11 +49,6 @@ export default function OrderSummarySidebar(props: OrderSummarySidebarProps) {
 
   return (
     <aside className="payment-sidebar">
-      <div className="security-notice-badge">
-        <i className="fa-solid fa-lock"></i>
-        <span>Thông tin thanh toán và chứng từ tài chính mã hóa B2B an toàn</span>
-      </div>
-
       <div className="order-summary-card">
         <div className="order-summary-header">
           <h3 className="summary-title">Thông tin đơn hàng B2B</h3>
@@ -77,18 +75,6 @@ export default function OrderSummarySidebar(props: OrderSummarySidebarProps) {
               </span>
               <span className="price-text">{formatMoney(order.product.unitPrice)}/sp</span>
             </div>
-          </div>
-        </div>
-
-        <div className="product-specs-list">
-          <div className="spec-row">
-            <i className="fa-solid fa-pen-ruler"></i>
-            <span>{order.product.specs[0]}</span>
-          </div>
-
-          <div className="spec-row">
-            <i className="fa-solid fa-circle-check"></i>
-            <span>{order.product.specs[1]}</span>
           </div>
         </div>
 
@@ -136,14 +122,27 @@ export default function OrderSummarySidebar(props: OrderSummarySidebarProps) {
           </span>
         </label>
 
+        {props.errorMessage ? (
+          <p className="payment-error-message" role="alert">
+            <i className="fa-solid fa-circle-exclamation"></i>
+            <span>{props.errorMessage}</span>
+          </p>
+        ) : null}
+
         <button
           type="button"
           className="btn-confirm-payment"
-          disabled={!isAgreed}
+          disabled={!isAgreed || props.isSubmitting}
           onClick={handlePaymentClick}
         >
-          <i className="fa-solid fa-circle-check"></i>
-          <span>Tôi đã chuyển khoản {formatMoney(paymentDueAmount)}</span>
+          <i className={props.isSubmitting ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-circle-check'}></i>
+          <span>
+            {props.isSubmitting
+              ? 'Đang chuyển sang cổng VNPay...'
+              : props.selectedMethod === 'online'
+                ? 'Thanh toán qua VNPay ' + formatMoney(paymentDueAmount)
+                : 'Tôi đã chuyển khoản ' + formatMoney(paymentDueAmount)}
+          </span>
         </button>
 
         <button
@@ -154,28 +153,6 @@ export default function OrderSummarySidebar(props: OrderSummarySidebarProps) {
           <i className="fa-solid fa-arrow-left"></i>
           <span>Quay lại chi tiết đơn hàng</span>
         </button>
-      </div>
-
-      <div className="accounting-support-card">
-        <div className="support-header-row">
-          <span className="support-label">KẾ TOÁN XƯỞNG B2B HỖ TRỢ:</span>
-          <span className="support-status">
-            <span className="status-dot"></span>
-            08:00 - 18:00
-          </span>
-        </div>
-
-        <div className="support-links-row">
-          <a href="tel:18006868" className="support-button">
-            <i className="fa-solid fa-phone"></i>
-            <span>1800 6868 (Phím 2)</span>
-          </a>
-
-          <a href="#zalo" className="support-button" onClick={function (event) { event.preventDefault(); }}>
-            <i className="fa-regular fa-comment-dots"></i>
-            <span>Zalo Doanh nghiệp</span>
-          </a>
-        </div>
       </div>
     </aside>
   );

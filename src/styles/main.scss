@@ -2,11 +2,32 @@
 @use 'reset';
 @use 'mixins' as *;
 
+:root {
+  --color-bg-body: #{$color-bg-body};
+  --color-bg-white: #{$color-bg-white};
+  --color-bg-subtle: #{$color-bg-subtle};
+  --color-bg-tint: #{$color-bg-tint};
+  --color-text-primary: #{$color-text-primary};
+  --color-text-secondary: #{$color-text-secondary};
+  --color-text-muted: #{$color-text-muted};
+  --color-charcoal: #{$color-charcoal};
+  --color-charcoal-hover: #{$color-charcoal-hover};
+  --color-footer-bg: #{$color-footer-bg};
+  --color-emerald: #{$color-emerald};
+  --color-emerald-hover: #{$color-emerald-hover};
+  --color-sage: #{$color-sage};
+  --color-sage-light: #{$color-sage-light};
+  --color-accent-warm: #{$color-terracotta};
+  --color-border: #{$color-border};
+  --color-border-dark: #{$color-border-dark};
+}
+
 body {
   font-family: $font-family-base;
   font-size: $font-size-base;
   color: $color-text-primary;
   background-color: $color-bg-body;
+  -webkit-font-smoothing: antialiased;
 }
 
 .container {
@@ -42,12 +63,12 @@ body {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 1px;
-  color: $color-text-primary;
+  color: $color-charcoal;
   text-decoration: underline;
   text-underline-offset: 4px;
-  transition: opacity 0.2s ease;
+  transition: color 0.2s ease;
 
   &:hover {
-    opacity: 0.7;
+    color: $color-emerald;
   }
 }
