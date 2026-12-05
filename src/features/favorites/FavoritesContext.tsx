@@ -22,8 +22,22 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<FavoriteProduct[]>(loadFavorites);
 
   useEffect(() => {
-    function handleClearUserData() {
+    function clearFavorites() {
       setFavorites([]);
+    }
+
+    window.addEventListener('verde:clear-user-data', clearFavorites);
+
+    return () => {
+      window.removeEventListener('verde:clear-user-data', clearFavorites);
+    };
+  }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(favoritesStorageKey, JSON.stringify(favorites));
+    } catch {
+      return;
     }
 
     window.addEventListener('verde:clear-user-data', handleClearUserData);

@@ -36,9 +36,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const totals = getCartTotals(items);
 
   useEffect(() => {
-    function handleClearUserData() {
+    function clearCart() {
       itemsRef.current = [];
       setItems([]);
+    }
+
+    window.addEventListener('verde:clear-user-data', clearCart);
+
+    return () => {
+      window.removeEventListener('verde:clear-user-data', clearCart);
+    };
+  }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(cartStorageKey, JSON.stringify(items));
+    } catch {
+      return;
     }
 
     window.addEventListener('verde:clear-user-data', handleClearUserData);
