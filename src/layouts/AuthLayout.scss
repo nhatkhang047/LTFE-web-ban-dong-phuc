@@ -211,6 +211,11 @@
       stroke-linejoin: round;
     }
 
+    i {
+      font-size: 16px;
+      line-height: 1;
+    }
+
     &:hover {
       background: #f2f5f1;
     }
@@ -334,4 +339,27 @@
   color: #93998f;
   font-size: 12px;
   text-align: center;
+}
+
+.auth-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+
+  &--error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+  }
+
+  &--success {
+    background: #eef8f1;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+  }
 }
