@@ -39,7 +39,13 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     } catch {
       return;
     }
-  }, [favorites]);
+
+    window.addEventListener('verde:clear-user-data', handleClearUserData);
+
+    return () => {
+      window.removeEventListener('verde:clear-user-data', handleClearUserData);
+    };
+  }, []);
 
   function isFavorite(productId: FavoriteProduct['id']) {
     return favorites.some((favorite) => favorite.id === productId);
