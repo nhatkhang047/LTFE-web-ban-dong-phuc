@@ -11,12 +11,43 @@ body {
 
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 $spacing-4;
-
-  @include responsive-md {
-    padding: 0 $spacing-6;
-  }
+  padding: 0 40px;
 }
 
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 36px;
+}
+
+.section-title {
+  font-family: $font-family-serif;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: $color-text-primary;
+  margin: 0 0 6px 0;
+}
+
+.section-subtitle {
+  font-size: 13px;
+  color: $color-text-secondary;
+  margin: 0;
+}
+
+.section-link {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: $color-text-primary;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}

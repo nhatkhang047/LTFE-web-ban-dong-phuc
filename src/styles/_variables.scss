@@ -1,23 +1,37 @@
 $font-family-base: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-$color-text-primary: #243a38;
-$color-bg-body: #fafaf8;
-$font-size-xs: 0.75rem; // 12px
-$font-size-sm: 0.875rem; // 14px
-$font-size-base: 1rem; // 16px
-$font-size-lg: 1.125rem; // 18px
-$font-size-xl: 1.25rem; // 20px
-$font-size-2xl: 1.5rem; // 24px
-$font-size-3xl: 1.875rem; // 30px
+$font-family-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
 
-$spacing-1: 0.25rem; // 4px
-$spacing-2: 0.5rem; // 8px
-$spacing-3: 0.75rem; // 12px
-$spacing-4: 1rem; // 16px
-$spacing-5: 1.25rem; // 20px
-$spacing-6: 1.5rem; // 24px
-$spacing-8: 2rem; // 32px
-$spacing-10: 2.5rem; // 40px
-$spacing-12: 3rem; // 48px
+$color-bg-body: #faf9f5;
+$color-bg-white: #ffffff;
+$color-text-primary: #232723;
+$color-text-secondary: #636d62;
+$color-text-muted: #727a71;
+
+$color-olive: #5c6e5e;
+$color-olive-hover: #4a5a4c;
+$color-sage: #6d7d6b;
+$color-sage-light: #d8ded6;
+$color-terracotta: #b56c45;
+$color-border: #eeeee7;
+$color-border-dark: #dcdfd8;
+
+$font-size-xs: 0.75rem;
+$font-size-sm: 0.875rem;
+$font-size-base: 1rem;
+$font-size-lg: 1.125rem;
+$font-size-xl: 1.25rem;
+$font-size-2xl: 1.5rem;
+$font-size-3xl: 1.875rem;
+
+$spacing-1: 0.25rem;
+$spacing-2: 0.5rem;
+$spacing-3: 0.75rem;
+$spacing-4: 1rem;
+$spacing-5: 1.25rem;
+$spacing-6: 1.5rem;
+$spacing-8: 2rem;
+$spacing-10: 2.5rem;
+$spacing-12: 3rem;
 
 $breakpoint-sm: 640px;
 $breakpoint-md: 768px;
