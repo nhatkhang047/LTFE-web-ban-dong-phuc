@@ -1,0 +1,575 @@
+@use '@/styles/variables' as *;
+.policies-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $color-bg-body;
+  color: $color-text-primary;
+}
+
+.policies-container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 20px 70px;
+}
+
+.policies-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+  color: $color-text-muted;
+  font-size: 13px;
+
+  a {
+    color: $color-text-secondary;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-olive;
+    }
+  }
+}
+
+.policies-hero {
+  min-height: 340px;
+  padding: 55px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(120deg, #e9ede5, #f4f1e8);
+  border-radius: 18px;
+}
+
+.policies-hero-content {
+  max-width: 690px;
+  position: relative;
+  z-index: 1;
+
+  .policies-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: $color-olive;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    max-width: 650px;
+    margin: 0 0 18px;
+    color: #29352b;
+    font-family: $font-family-serif;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  p {
+    max-width: 610px;
+    margin: 0 0 25px;
+    color: #647064;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+}
+
+.policies-hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 21px;
+  background: $color-olive;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: $color-olive-hover;
+  }
+}
+
+.policies-hero-decoration {
+  width: 230px;
+  height: 230px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  border: 1px solid rgba(92, 110, 94, 0.2);
+  border-radius: 50%;
+  color: $color-olive;
+  font-family: $font-family-serif;
+  font-size: 17px;
+
+  .decoration-circle {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(92, 110, 94, 0.12);
+    font-size: 38px;
+  }
+}
+
+.policies-quick-links {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+  margin: 28px 0 75px;
+}
+
+.quick-link-card {
+  min-height: 105px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid $color-border;
+  border-radius: 10px;
+  color: $color-text-primary;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+
+  i {
+    color: $color-olive;
+    font-size: 23px;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: $color-olive;
+    box-shadow: 0 8px 20px rgba(35, 39, 35, 0.06);
+  }
+}
+
+.policies-section {
+  scroll-margin-top: 30px;
+}
+
+.policies-section-heading,
+.support-faq-heading {
+  max-width: 650px;
+  margin: 0 auto 35px;
+  text-align: center;
+
+  .policies-section-label {
+    color: $color-olive;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+  }
+
+  h2 {
+    margin: 10px 0;
+    color: $color-text-primary;
+    font-family: $font-family-serif;
+    font-size: 32px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-muted;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+}
+
+.policies-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.policy-card {
+  padding: 25px;
+  background: #fff;
+  border: 1px solid $color-border;
+  border-radius: 12px;
+  scroll-margin-top: 25px;
+}
+
+.policy-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid $color-border;
+}
+
+.policy-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #eef2eb;
+  color: $color-olive;
+  font-size: 20px;
+}
+
+.policy-heading-text {
+  span {
+    color: $color-olive;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  h3 {
+    margin: 5px 0;
+    color: $color-text-primary;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-muted;
+    font-size: 12px;
+  }
+}
+
+.policy-questions {
+  padding-top: 5px;
+}
+
+.policy-question {
+  border-bottom: 1px solid $color-border;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.policy-question-button {
+  width: 100%;
+  min-height: 53px;
+  padding: 13px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: transparent;
+  border: none;
+  color: $color-text-primary;
+  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  i {
+    flex-shrink: 0;
+    color: $color-olive;
+    font-size: 12px;
+  }
+
+  &:hover,
+  &.active {
+    color: $color-olive;
+  }
+}
+
+.policy-answer {
+  margin: 0;
+  padding: 0 20px 17px 0;
+  color: $color-text-muted;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.support-faq-section {
+  margin-top: 85px;
+  padding: 55px 7%;
+  background: #f0f1eb;
+  border-radius: 16px;
+}
+
+.support-faq-heading {
+  margin-bottom: 30px;
+}
+
+.support-faq-list {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 5px 25px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.support-faq-item {
+  border-bottom: 1px solid $color-border;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  button {
+    width: 100%;
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    background: transparent;
+    border: none;
+    color: $color-text-primary;
+    text-align: left;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    i {
+      color: $color-olive;
+      font-size: 12px;
+    }
+
+    &:hover {
+      color: $color-olive;
+    }
+  }
+
+  p {
+    margin: 0;
+    padding: 0 25px 18px 0;
+    color: $color-text-muted;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+}
+
+.policies-contact-banner {
+  margin-top: 55px;
+  padding: 35px 40px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: #536957;
+  border-radius: 14px;
+  color: #fff;
+}
+
+.policies-contact-icon {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+  font-size: 25px;
+}
+
+.policies-contact-content {
+  flex: 1;
+
+  span {
+    color: #d8e1d5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+
+  h2 {
+    margin: 7px 0;
+    color: #fff;
+    font-family: $font-family-serif;
+    font-size: 23px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
+
+.policies-contact-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 20px;
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 6px;
+  color: #405343;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: #e8ede5;
+  }
+}
+
+.policies-size-link {
+  margin-top: 22px;
+  padding: 20px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: #fff;
+  border: 1px solid $color-border;
+  border-radius: 10px;
+
+  div,
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  div {
+    color: $color-text-secondary;
+
+    i {
+      color: $color-olive;
+      font-size: 18px;
+    }
+  }
+
+  a {
+    color: $color-olive;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-olive-hover;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .policies-hero {
+    min-height: 300px;
+  }
+
+  .policies-hero-decoration {
+    width: 175px;
+    height: 175px;
+    font-size: 14px;
+
+    .decoration-circle {
+      width: 75px;
+      height: 75px;
+      font-size: 29px;
+    }
+  }
+
+  .policies-list {
+    grid-template-columns: 1fr;
+  }
+
+  .policies-quick-links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .policies-container {
+    padding: 18px 14px 45px;
+  }
+
+  .policies-hero {
+    min-height: auto;
+    padding: 38px 24px;
+  }
+
+  .policies-hero-decoration {
+    display: none;
+  }
+
+  .policies-hero-content {
+    h1 {
+      font-size: 32px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .policies-quick-links {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 55px;
+  }
+
+  .quick-link-card {
+    min-height: 90px;
+  }
+
+  .policies-section-heading,
+  .support-faq-heading {
+    h2 {
+      font-size: 26px;
+    }
+  }
+
+  .policy-card {
+    padding: 18px;
+  }
+
+  .support-faq-section {
+    margin-top: 55px;
+    padding: 35px 15px;
+  }
+
+  .support-faq-list {
+    padding: 5px 16px;
+  }
+
+  .policies-contact-banner {
+    margin-top: 35px;
+    padding: 25px 20px;
+    flex-wrap: wrap;
+  }
+
+  .policies-contact-content {
+    flex-basis: calc(100% - 85px);
+
+    h2 {
+      font-size: 20px;
+    }
+  }
+
+  .policies-contact-button {
+    width: 100%;
+  }
+
+  .policies-size-link {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 18px;
+  }
+}

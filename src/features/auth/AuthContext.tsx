@@ -1,9 +1,6 @@
-import {
-    createContext,
-    useContext,
-    useState,
-    type ReactNode,
-} from 'react';
+import {createContext, useContext, useState, type ReactNode,} from 'react';
+import { cartStorageKey } from '@/utils/cart';
+import { favoritesStorageKey } from '@/utils/favorites';
 
 type AuthContextType = {
     isAuthenticated: boolean;
@@ -25,6 +22,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     function logout() {
         localStorage.removeItem('verde_logged_in');
+        localStorage.removeItem(cartStorageKey);
+        localStorage.removeItem(favoritesStorageKey);
+        window.dispatchEvent(new Event('verde:clear-user-data'));
         setIsAuthenticated(false);
     }
 
