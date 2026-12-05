@@ -285,6 +285,23 @@
   }
 }
 
+.profile-save-feedback {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: 1px solid #d8e3cf;
+  border-radius: 8px;
+  background: #f0f6eb;
+  color: #52634b;
+  font-size: 14px;
+  line-height: 1.6;
+
+  &--error {
+    border-color: #e7d0c8;
+    background: #fcf2ee;
+    color: #a34e3e;
+  }
+}
+
 .profile-form-actions {
   display: flex;
   justify-content: flex-end;
