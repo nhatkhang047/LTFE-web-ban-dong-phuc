@@ -47,7 +47,7 @@ export const mockPaymentOrder: PaymentOrder = {
     colorName: 'Trắng Tinh Khiết',
     quantity: 80,
     unitPrice: 200000,
-    image: 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=400&auto=format&fit=crop&q=80',
+    image: 'https://dongphuchaianh.vn/wp-content/uploads/2022/04/dong-phuc-cong-so-ava.jpg',
     specs: [
       'Thêu vi tính Barudan logo chìm măng sét tay & ngực trái',
       'Quy cách KCS 4 lớp theo tiêu chuẩn công sở hạng A',

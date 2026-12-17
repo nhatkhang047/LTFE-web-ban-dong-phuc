@@ -3,7 +3,10 @@ import { Link } from 'react-router-dom';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import { useCart } from '@/features/cart/CartContext';
+import { formatShirtLogos } from '@/features/shirt-customization/shirtLogos';
 import { formatCartPrice } from '@/utils/cart';
+import { findShirtModel } from '@/features/shirt-customization/shirtModels';
+import { PATHS } from '@/router/paths';
 import './ProductsPage.scss';
 import './CartPage.scss';
 
@@ -63,6 +66,10 @@ export default function CartPage() {
                                 </p>
                               )}
                               {item.size && <p>Kích cỡ: {item.size}</p>}
+                              {item.shirtLogos && <p>Thiết kế · {formatShirtLogos(item.shirtLogos)}</p>}
+                              {findShirtModel(item.productId) && (
+                                <Link className="cart-edit-design" to={PATHS.DESIGN} state={{ itemId: item.id }}>Chỉnh sửa</Link>
+                              )}
                             </div>
                           </div>
                         </td>

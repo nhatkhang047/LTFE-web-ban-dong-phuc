@@ -4,6 +4,7 @@ import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import { orderPaymentMethodLabels } from '@/constants/orders';
 import { useCart } from '@/features/cart/CartContext';
+import { formatShirtLogos } from '@/features/shirt-customization/shirtLogos';
 import type { ShippingAddress } from '@/types/address';
 import type { OrderPaymentMethod } from '@/types/order';
 import { addressesStorageKey, formatShippingAddress, loadSavedAddresses } from '@/utils/addresses';
@@ -246,6 +247,7 @@ export default function CheckoutPage() {
                                                     <span>SL: {item.quantity}</span>
                                                 </div>
                                                 <p>{formatCartPrice(item.unitPrice * item.quantity)}</p>
+                                                {item.shirtLogos && <p>Thiết kế · {formatShirtLogos(item.shirtLogos)}</p>}
                                             </div>
                                         </li>
                                     ))}

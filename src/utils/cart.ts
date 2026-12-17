@@ -1,4 +1,5 @@
 import type { CartItem, CartItemInput, CartProduct } from '@/types/cart';
+import { hasArtwork, isShirtLogos, type LogoText, type ShirtLogos } from '@/features/shirt-customization/shirtLogos';
 
 export const cartStorageKey = 'verde-shopping-cart';
 
@@ -25,16 +26,42 @@ export function getProductPrice(price: string | number, priceValue?: number): nu
   return Number.isSafeInteger(value) && value >= 0 ? value : null;
 }
 
-function getCartItemId(productId: CartProduct['id'], color: string, size: string) {
-  return JSON.stringify([typeof productId, productId, color, size]);
+function getTextVariant(text?: LogoText) {
+  const content = text?.content.trim();
+  if (!text || !content) return null;
+  return [content, text.color.toLowerCase(), text.font, text.size, text.bold];
 }
 
-export function addCartItem(items: CartItem[], product: CartProduct, color: string, size: string, quantity = 1): CartItem[] {
+function getCartItemId(productId: CartProduct['id'], color: string, size: string, logos?: ShirtLogos) {
+  const variant = [typeof productId, productId, color, size];
+  if (logos && (hasArtwork(logos, 'chest') || hasArtwork(logos, 'back'))) {
+    const hasChest = hasArtwork(logos, 'chest');
+    const hasBack = hasArtwork(logos, 'back');
+    variant.push(logos.chest ?? '', logos.back ?? '');
+    variant.push(hasChest ? logos.chestSize ?? 100 : 100, hasBack ? logos.backSize ?? 100 : 100);
+    const chestOffset = hasChest ? logos.chestOffset : undefined;
+    const backOffset = hasBack ? logos.backOffset : undefined;
+    if (chestOffset?.left || chestOffset?.top || backOffset?.left || backOffset?.top) {
+      variant.push(chestOffset?.left ?? 0, chestOffset?.top ?? 0, backOffset?.left ?? 0, backOffset?.top ?? 0);
+    }
+    const chestTurn = hasChest ? logos.chestTurn ?? 0 : 0;
+    const backTurn = hasBack ? logos.backTurn ?? 0 : 0;
+    if (chestTurn || backTurn) {
+      variant.push('turn', chestTurn === -180 ? 180 : chestTurn, backTurn === -180 ? 180 : backTurn);
+    }
+    const chestText = getTextVariant(logos.chestText);
+    const backText = getTextVariant(logos.backText);
+    if (chestText || backText) return JSON.stringify([...variant, chestText, backText]);
+  }
+  return JSON.stringify(variant);
+}
+
+export function addCartItem(items: CartItem[], product: CartProduct, color: string, size: string, quantity = 1, shirtLogos?: ShirtLogos): CartItem[] {
   if (!Number.isSafeInteger(product.priceValue) || product.priceValue < 0 || !Number.isSafeInteger(quantity) || quantity < 1) {
     return items;
   }
 
-  const itemId = getCartItemId(product.id, color, size);
+  const itemId = getCartItemId(product.id, color, size, shirtLogos);
   const existingItem = items.find((item) => item.id === itemId);
   const nextQuantity = (existingItem?.quantity ?? 0) + quantity;
 
@@ -61,6 +88,8 @@ export function addCartItem(items: CartItem[], product: CartProduct, color: stri
     color,
     size,
     quantity,
+    ...(shirtLogos && (hasArtwork(shirtLogos, 'chest') || hasArtwork(shirtLogos, 'back'))
+      ? { shirtLogos: { ...shirtLogos } } : {}),
   }];
 }
 
@@ -72,7 +101,7 @@ export function addCartItems(items: CartItem[], entries: readonly CartItemInput[
   let nextItems = items;
 
   for (const entry of entries) {
-    const updatedItems = addCartItem(nextItems, entry.product, entry.color, entry.size, entry.quantity);
+    const updatedItems = addCartItem(nextItems, entry.product, entry.color, entry.size, entry.quantity, entry.shirtLogos);
 
     if (updatedItems === nextItems) {
       throw new Error('Số lượng hoặc giá sản phẩm không hợp lệ.');
@@ -115,6 +144,61 @@ export function getCartTotals(items: CartItem[]) {
   }), { quantity: 0, price: 0 });
 }
 
+export function serializeCart(items: CartItem[]) {
+  const images: string[] = [];
+  const imageIndexes = new Map<string, number>();
+
+  // Nhiều cỡ áo có thể dùng chung ảnh và logo. Lưu mỗi ảnh nhúng một lần.
+  function storeImage(value?: string) {
+    if (!value?.startsWith('data:image/')) return value;
+    const index = imageIndexes.get(value);
+    if (index !== undefined) return index;
+    const nextIndex = images.length;
+    images.push(value);
+    imageIndexes.set(value, nextIndex);
+    return nextIndex;
+  }
+
+  const rows = items.map(item => ({
+    ...item,
+    id: '',
+    image: storeImage(item.image),
+    shirtLogos: item.shirtLogos && {
+      ...item.shirtLogos,
+      chest: storeImage(item.shirtLogos.chest),
+      back: storeImage(item.shirtLogos.back),
+    },
+  }));
+  return JSON.stringify(images.length ? { rows, images } : items);
+}
+
+function readCartRows(value: unknown): unknown[] {
+  if (Array.isArray(value)) return value;
+  if (!value || typeof value !== 'object') return [];
+  const cart = value as { rows?: unknown; images?: unknown };
+  if (!Array.isArray(cart.rows) || !Array.isArray(cart.images)) return [];
+  const images: unknown[] = cart.images;
+
+  function restoreImage(value: unknown) {
+    if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) return value;
+    const image = images[value];
+    return typeof image === 'string' && image.startsWith('data:image/') ? image : null;
+  }
+
+  return cart.rows.map((value: unknown) => {
+    if (!value || typeof value !== 'object') return value;
+    const row = value as Record<string, unknown>;
+    const logos = row.shirtLogos;
+    if (!logos || typeof logos !== 'object' || Array.isArray(logos)) return { ...row, image: restoreImage(row.image) };
+    const { chest, back } = logos as Record<string, unknown>;
+    return {
+      ...row,
+      image: restoreImage(row.image),
+      shirtLogos: { ...logos, chest: restoreImage(chest), back: restoreImage(back) },
+    };
+  });
+}
+
 function isStoredCartItem(value: unknown): value is CartItem {
   if (typeof value !== 'object' || value === null) {
     return false;
@@ -133,6 +217,7 @@ function isStoredCartItem(value: unknown): value is CartItem {
     && item.unitPrice >= 0
     && typeof item.color === 'string'
     && typeof item.size === 'string'
+    && (item.shirtLogos === undefined || isShirtLogos(item.shirtLogos))
     && typeof item.quantity === 'number'
     && Number.isSafeInteger(item.quantity)
     && item.quantity > 0
@@ -145,22 +230,18 @@ export function parseStoredCart(value: string | null): CartItem[] {
   }
 
   try {
-    const parsedValue: unknown = JSON.parse(value);
-
-    if (!Array.isArray(parsedValue)) {
-      return [];
-    }
+    const rows = readCartRows(JSON.parse(value));
 
     const items: CartItem[] = [];
 
-    for (const storedItem of parsedValue) {
+    for (const storedItem of rows) {
       if (!isStoredCartItem(storedItem)) {
         continue;
       }
 
       const item = {
         ...storedItem,
-        id: getCartItemId(storedItem.productId, storedItem.color, storedItem.size),
+        id: getCartItemId(storedItem.productId, storedItem.color, storedItem.size, storedItem.shirtLogos),
       };
       const existingItem = items.find((savedItem) => savedItem.id === item.id);
 

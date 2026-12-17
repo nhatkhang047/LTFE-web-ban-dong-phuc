@@ -1,3 +1,4 @@
+import { PATHS } from '@/router/paths';
 import { useState, type FormEvent } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useFavorites } from '@/features/favorites/FavoritesContext';
@@ -112,16 +113,16 @@ export default function Header() {
       </Link>
 
       <nav className={navClassName} aria-label="Điều hướng chính">
-        <a href="#" onClick={handleCloseMenu}>Mẫu mới</a>
-        <a href="#" onClick={handleCloseMenu}>Bộ sưu tập</a>
+        <NavLink to="/" end className={getMenuLinkClass} onClick={handleCloseMenu}>
+          Trang chủ
+        </NavLink>
         <NavLink to="/san-pham" className={getMenuLinkClass} onClick={handleCloseMenu}>
           Sản phẩm
         </NavLink>
-        <a href="#" onClick={handleCloseMenu}>Phụ kiện</a>
+        <NavLink to={PATHS.DESIGN} className={getMenuLinkClass} onClick={handleCloseMenu}>Tự thiết kế</NavLink>
         <NavLink to="/huong-dan-size" className={getMenuLinkClass} onClick={handleCloseMenu}>
           Bảng size & Vải
         </NavLink>
-        <a href="#" onClick={handleCloseMenu}>Ưu đãi</a>
         <NavLink to="/lien-he" className={getMenuLinkClass} onClick={handleCloseMenu}>
           Liên hệ
         </NavLink>

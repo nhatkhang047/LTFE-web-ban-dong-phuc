@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { PATHS } from './paths';
 import HomePage from '@/pages/HomePage';
+import DesignPage from '@/pages/DesignPage';
 import ProductsPage from '@/pages/ProductsPage';
 import ProductDetailPage from '@/pages/ProductDetailPage/ProductDetailPage';
 import SearchPage from '@/pages/SearchPage/SearchPage';
@@ -21,59 +22,59 @@ import ForgotPasswordPage from '@/pages/ForgotPasswordPage';
 import PoliciesSupportPage from '@/pages/PoliciesSupportPage';
 
 function ScrollToTop() {
-    const { pathname, hash } = useLocation();
+  const { pathname, hash } = useLocation();
 
-    useEffect(() => {
-        if (hash) {
-            // Nếu URL có #, cuộn đến đúng mục được chọn
-            const element = document.getElementById(
-                decodeURIComponent(hash.substring(1))
-            );
+  useEffect(() => {
+    if (hash) {
+      const element = document.getElementById(
+        decodeURIComponent(hash.substring(1))
+      );
 
-            if (element) {
-                element.scrollIntoView({ behavior: 'smooth' });
-            }
-        } else {
-            // Nếu chuyển trang bình thường, cuộn lên đầu trang
-            window.scrollTo({
-                top: 0,
-                left: 0,
-                behavior: 'smooth',
-            });
-        }
-    }, [pathname, hash]);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'smooth',
+      });
+    }
+  }, [pathname, hash]);
 
-    return null;
+  return null;
 }
+
 export default function AppRouter() {
   return (
     <>
-        <ScrollToTop />
+      <ScrollToTop />
 
-        <Routes>
-            <Route path={PATHS.HOME} element={<HomePage />} />
-            <Route path={PATHS.PRODUCTS} element={<ProductsPage />} />
-            <Route path={PATHS.PRODUCT_DETAIL} element={<ProductDetailPage />} />
-            <Route path={PATHS.SEARCH} element={<SearchPage />} />
-            <Route path={PATHS.FAVORITES} element={<FavoritesPage />} />
-            <Route path={PATHS.CART} element={<CartPage />} />
-            <Route path={PATHS.CHECKOUT} element={<CheckoutPage />} />
-            <Route path={PATHS.PAYMENT} element={<PaymentPage />} />
-            <Route path={PATHS.ORDERS} element={<OrdersPage />} />
-            <Route path={PATHS.ORDER_DETAIL} element={<OrderDetailPage />} />
-            <Route path={PATHS.PROFILE} element={<ProfilePage />} />
-            <Route path={PATHS.SIZE_GUIDE} element={<SizeGuidePage />} />
-            <Route path={PATHS.CONTACT} element={<ContactPage />} />
-            <Route path={PATHS.POLICIES_SUPPORT} element={<PoliciesSupportPage />}/>
+      <Routes>
+        <Route path={PATHS.HOME} element={<HomePage />} />
+        <Route path={PATHS.DESIGN} element={<DesignPage />} />
+        <Route path={PATHS.PRODUCTS} element={<ProductsPage />} />
+        <Route path={PATHS.PRODUCT_DETAIL} element={<ProductDetailPage />} />
+        <Route path={PATHS.SEARCH} element={<SearchPage />} />
+        <Route path={PATHS.FAVORITES} element={<FavoritesPage />} />
+        <Route path={PATHS.CART} element={<CartPage />} />
+        <Route path={PATHS.CHECKOUT} element={<CheckoutPage />} />
+        <Route path={PATHS.PAYMENT} element={<PaymentPage />} />
+        <Route path={PATHS.ORDERS} element={<OrdersPage />} />
+        <Route path={PATHS.ORDER_DETAIL} element={<OrderDetailPage />} />
+        <Route path={PATHS.PROFILE} element={<ProfilePage />} />
+        <Route path={PATHS.SIZE_GUIDE} element={<SizeGuidePage />} />
+        <Route path={PATHS.CONTACT} element={<ContactPage />} />
+        <Route path={PATHS.POLICIES_SUPPORT} element={<PoliciesSupportPage />} />
 
-            <Route element={<AuthLayout />}>
-                <Route path={PATHS.LOGIN} element={<LoginPage />} />
-                <Route path={PATHS.REGISTER} element={<RegisterPage />} />
-                <Route path={PATHS.FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
-            </Route>
+        <Route element={<AuthLayout />}>
+          <Route path={PATHS.LOGIN} element={<LoginPage />} />
+          <Route path={PATHS.REGISTER} element={<RegisterPage />} />
+          <Route path={PATHS.FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
+        </Route>
 
-            <Route path="*" element={<Navigate to={PATHS.HOME} replace />} />
-        </Routes>
+        <Route path="*" element={<Navigate to={PATHS.HOME} replace />} />
+      </Routes>
     </>
   );
 }

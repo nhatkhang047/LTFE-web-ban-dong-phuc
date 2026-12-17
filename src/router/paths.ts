@@ -1,5 +1,6 @@
 export const PATHS = {
   HOME: '/',
+  DESIGN: '/tu-thiet-ke',
   PRODUCTS: '/san-pham',
   PRODUCT_DETAIL: '/san-pham/:id',
   SEARCH: '/tim-kiem',

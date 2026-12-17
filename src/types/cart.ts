@@ -1,3 +1,5 @@
+import type { ShirtLogos } from '@/features/shirt-customization/shirtLogos';
+
 export type CartProduct = {
   id: string | number;
   image: string;
@@ -10,6 +12,7 @@ export type CartItemInput = {
   color: string;
   size: string;
   quantity: number;
+  shirtLogos?: ShirtLogos;
 };
 
 export type CartItem = {
@@ -21,4 +24,5 @@ export type CartItem = {
   color: string;
   size: string;
   quantity: number;
+  shirtLogos?: ShirtLogos;
 };

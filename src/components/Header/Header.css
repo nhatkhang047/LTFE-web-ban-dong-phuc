@@ -370,6 +370,11 @@
   text-align: center;
 }
 
+@media (min-width: 1181px) and (max-width: 1540px) {
+  .header-nav { flex-wrap: wrap; gap: 0 14px; }
+  .header-nav a { letter-spacing: 0.8px; }
+}
+
 @media (max-width: 1180px) {
   .header {
     height: auto;

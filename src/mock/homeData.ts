@@ -29,25 +29,25 @@ export const collectionsData: CollectionItem[] = [
     id: 1,
     title: 'TỐI GIẢN THÀNH PHỐ',
     description: 'Sạch sẽ. Hiện đại. Vượt thời gian.',
-    image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&auto=format&fit=crop&q=80',
+    image: 'https://dongphuchaianh.vn/wp-content/uploads/2026/10/cover-danh-muc-dong-phuc-polo.png',
   },
   {
     id: 2,
     title: 'CUỐI TUẦN THOẢI MÁI',
     description: 'Những món đồ thoải mái cho những ngày dễ dàng.',
-    image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&auto=format&fit=crop&q=80',
+    image: 'https://dongphuchaianh.vn/wp-content/uploads/2025/12/cover-danh-muc-dong-phuc-teambuilding.jpg',
   },
   {
     id: 3,
     title: 'BỘ SƯU TẬP SẮC SẢO',
     description: 'Phong cách may đo mang lại sự tự tin.',
-    image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&auto=format&fit=crop&q=80',
+    image: 'https://dongphuchaianh.vn/wp-content/uploads/2022/04/dong-phuc-cong-so.jpg',
   },
   {
     id: 4,
     title: 'MÀU HOÀNG HÔN',
     description: 'Tông màu ấm cho những giờ vàng.',
-    image: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=600&auto=format&fit=crop&q=80',
+    image: 'https://dongphuchaianh.vn/wp-content/uploads/2026/10/cover-danh-muc-dong-phuc-ao-khoac.png',
   },
 ];
 
