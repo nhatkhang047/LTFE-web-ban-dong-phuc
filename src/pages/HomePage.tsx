@@ -1,3 +1,5 @@
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import ProductCard from '@/components/ProductCard';
@@ -62,8 +64,15 @@ const processSteps = [
   ['04', 'Hoàn thiện & giao hàng', 'Theo dõi tiến độ và nhận sản phẩm theo thỏa thuận.'],
 ];
 
-export default function HomePage() {
-  document.title = 'VERDE | Đồng phục doanh nghiệp';
+  useEffect(function () {
+    document.title = 'Trang chủ | VERDE';
+    getHomePageData().then(function (data) {
+      setCollectionList(data.collections);
+      setNewArrivalsList(data.newArrivals);
+      setTrendingList(data.trendingProducts);
+      setBenefitsList(data.benefits);
+    });
+  }, []);
 
   const newArrivals = catalogProducts.slice(0, 4);
   const featuredProducts = catalogProducts.slice(4, 8);
@@ -148,16 +157,45 @@ export default function HomePage() {
                 ))}
               </div>
             </div>
-          </section>
+            <Link to="/san-pham" className="section-link">
+              XEM TẤT CẢ
+            </Link>
+          </div>
 
-          <section className="home-products section-wrap" id="san-pham-moi">
-            <div className="home-section-heading">
-              <div>
-                <span className="home-eyebrow">GỢI Ý DÀNH CHO BẠN</span>
-                <h2>Sản phẩm nổi bật</h2>
-                <p>Một số mẫu đồng phục được lựa chọn từ bộ sưu tập VERDE.</p>
-              </div>
-              <Link to="/san-pham" className="home-view-all">Khám phá toàn bộ ↗</Link>
+          <div className="products-grid-4">
+            {newArrivalsList.map(function (product) {
+              return (
+                <ProductCard
+                  key={product.id}
+                  id={product.id}
+                  image={product.image}
+                  name={product.name}
+                  price={product.price}
+                  priceValue={product.priceValue}
+                  colors={product.colors}
+                  sizes={product.sizes}
+                />
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="promo-banners-section">
+        <div className="promo-container">
+          <div className="promo-banner promo-banner--terracotta">
+            <div className="promo-content">
+              <h3 className="promo-title">
+                PHỤ KIỆN<br />
+                HOÀN THIỆN<br />
+                PHONG CÁCH
+              </h3>
+              <p className="promo-description">
+                Nâng tầm phong cách với những lựa chọn được chúng tôi tuyển chọn.
+              </p>
+              <Link to="/san-pham" className="promo-link">
+                MUA PHỤ KIỆN →
+              </Link>
             </div>
             <div className="home-product-grid">
               {newArrivals.map((product) => (
@@ -166,9 +204,19 @@ export default function HomePage() {
             </div>
           </section>
 
-          <section className="home-custom">
-            <div className="home-custom__image">
-              <img src={catalogProducts[2].image} alt="Thiết kế áo sơ mi đồng phục" loading="lazy" />
+          <div className="promo-banner promo-banner--magazine">
+            <div className="promo-content">
+              <h3 className="promo-title">
+                CÂU CHUYỆN<br />
+                THỜI TRANG<br />
+                TẠP CHÍ
+              </h3>
+              <p className="promo-description">
+                Lấy cảm hứng, xu hướng và lời khuyên phong cách vượt thời gian.
+              </p>
+              <Link to="/huong-dan-size" className="promo-link">
+                XEM BẢNG SIZE & VẢI →
+              </Link>
             </div>
             <div className="home-custom__content">
               <span className="home-eyebrow">THIẾT KẾ DÀNH RIÊNG CHO DOANH NGHIỆP</span>
@@ -186,13 +234,18 @@ export default function HomePage() {
             </div>
           </section>
 
-          <section className="home-products home-featured section-wrap">
-            <div className="home-section-heading">
-              <div>
-                <span className="home-eyebrow">HOÀN THIỆN BỘ ĐỒNG PHỤC</span>
-                <h2>Thêm lựa chọn cho đội ngũ</h2>
-              </div>
-              <Link to="/san-pham" className="home-view-all">Xem danh mục ↗</Link>
+          <div className="promo-banner promo-banner--sale">
+            <div className="promo-content">
+              <h3 className="promo-title">
+                ƯU ĐÃI<br />
+                THỜI HẠN
+              </h3>
+              <p className="promo-description">
+                Tận hưởng giảm giá lên đến 30% cho một số phong cách được chọn.
+              </p>
+              <Link to="/san-pham" className="promo-link">
+                MUA SẮM →
+              </Link>
             </div>
             <div className="home-product-grid">
               {featuredProducts.map((product) => (
@@ -209,16 +262,36 @@ export default function HomePage() {
                 <p>VERDE đồng hành cùng bạn qua từng bước lựa chọn đồng phục.</p>
               </div>
             </div>
-            <div className="home-process-grid">
-              {processSteps.map(([number, title, description]) => (
-                  <article className="home-process-card" key={number}>
-                    <span>{number}</span>
-                    <h3>{title}</h3>
-                    <p>{description}</p>
-                  </article>
-              ))}
-            </div>
-          </section>
+            <Link to="/san-pham" className="section-link">
+              XEM TẤT CẢ →
+            </Link>
+          </div>
+
+          <div className="products-grid-6">
+            {trendingList.map(function (product) {
+              return (
+                <ProductCard
+                  key={product.id}
+                  id={product.id}
+                  image={product.image}
+                  name={product.name}
+                  price={product.price}
+                  priceValue={product.priceValue}
+                  colors={product.colors}
+                  sizes={product.sizes}
+                />
+              );
+            })}
+          </div>
+
+          <div className="suggestions-bar">
+            <span className="suggestions-label">Phong cách được gợi ý cho bạn:</span>
+            <div className="suggestions-tags">
+              {categoryTags.map(function (tag, index) {
+                let buttonClass = 'tag-btn';
+                if (activeCategory === index) {
+                  buttonClass = 'tag-btn active';
+                }
 
           <section className="home-contact">
             <div>
